@@ -24,8 +24,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans
 button,select,input{font:inherit;color:inherit}
 .wrap{max-width:860px;margin:0 auto}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 10px) var(--padx) 8px}
-.top{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 h1{font-size:22px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.01em}
+.tr{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ver{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 7px;white-space:nowrap}
 .top small{color:var(--mut);font-size:14px;margin-left:auto;white-space:nowrap}
 .srow{display:flex;gap:8px}
 input[type=search]{flex:1;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -99,7 +101,7 @@ dialog.sheet::backdrop{background:rgb(0 0 0/.45)}
 </head>
 <body>
 <div class="bar"><div class="wrap">
-<div class="top"><h1>Balticum TV kanalai</h1><small id="count"></small></div>
+<div class="top"><h1>Balticum TV kanalai</h1><div class="tr"><small id="count"></small><span class="ver">v1.2 · 12-03</span></div></div>
 <div class="srow"><input type="search" id="q" placeholder="Ieškoti kanalo" aria-label="Ieškoti kanalo" enterkeyhint="search"><button type="button" class="fbtn" id="openF">Filtrai<i id="fN" hidden></i></button></div>
 <div class="hs" id="fPkg" aria-label="Paketas"></div>
 <div class="act" id="act"></div>

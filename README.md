@@ -8,3 +8,11 @@ Telefonui pritaikytos programėlės (PWA), kurias talpina GitHub Pages.
 | `skaiciuokle/` | Sąskaitos skaičiuoklė | https://geduxk.github.io/programeles/skaiciuokle/ |
 
 Pagrindinis puslapis (`index.html`) yra visų programėlių sąrašas. Kiekviena nauja programėlė dedama į atskirą aplanką ir įrašoma į šį sąrašą.
+
+## Versijos
+
+Kiekviena programėlė viršuje rodo savo versiją (pvz., `v1.2 · 12-03`). Po kiekvieno pakeitimo versija padidinama, kad telefone būtų matyti, ar atnaujinimas jau įsikėlė.
+
+- balticum-kanalai v1.2 (2026-12-03): rodoma versija.
+- balticum-kanalai v1.1 (2026-12-03): pritaikyta telefonui.
+- balticum-kanalai v1.0 (2026-12-03): pirmoji versija.
