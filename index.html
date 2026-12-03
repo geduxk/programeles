@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programėlės</title>
+<meta name="theme-color" content="#101418">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101418,#e9edf2);--mut:light-dark(#5b6570,#98a3ae);--line:light-dark(#e4e7eb,#252b33);--panel:light-dark(#f4f6f8,#161b22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--panel);color:inherit;text-decoration:none;border:1px solid var(--line);transition:transform .15s}
+.app:hover{transform:translateY(-2px)}
+.app:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.app img{width:64px;height:64px;border-radius:14px;display:block}
+.app b{display:block;font-size:18px;line-height:1.2}
+.app span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.how{margin-top:32px;color:var(--mut);font-size:14px;max-width:60ch}
+@media(prefers-reduced-motion:reduce){.app{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Programėlės</h1>
+<p class="sub">Atidarykite programėlę ir, jei norite, įdiekite ją telefone.</p>
+<div class="grid">
+<a class="app" href="balticum-kanalai/" style="--c:#ff7a1a"><img src="balticum-kanalai/icons/icon-192.png" alt=""><div><b>Balticum TV kanalai</b><span>Kanalai pagal paketus, kalbą ir žanrą. Galima susidėlioti savo kanalų eilę.</span></div></a>
+<a class="app" href="skaiciuokle/" style="--c:#00a862"><img src="skaiciuokle/icon-192.png" alt=""><div><b>Sąskaitos skaičiuoklė</b><span>Sąskaitų skaičiavimas</span></div></a>
+</div>
+<p class="how">Kaip įdiegti telefone: atidarykite programėlę Chrome naršyklėje, spauskite meniu ⋮ ir pasirinkite „Įdiegti programą“ arba „Pridėti prie pradžios ekrano“.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balticum TV kanalai</title>
+<meta name="theme-color" content="#ff7a1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and exact
+   IDEA a TV channel guide: numbered channel rows like a remote's list
+   PICTURE package ladder: S→XL bars sized by channel count, LT share coloured; tap = pick package
+   COLOUR white ground, ink, package colours green/blue/violet/red, LT accent orange
+   TYPE Figtree 800 + Figtree
+   LAYOUT title + ladder on top, filters, then list; phone: stacked, filters wrap */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101418,#e9edf2);--mut:light-dark(#5b6570,#98a3ae);--line:light-dark(#e4e7eb,#252b33);--panel:light-dark(#f4f6f8,#161b22);--S:#1f9d55;--M:#0a5cff;--L:#7a3ff2;--XL:#e6261f;--T:#b36b00;--lt:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.ladder{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:8px}
+.rung:focus-visible,.chip:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--lt);outline-offset:2px}
+.rung b{font-size:22px;font-weight:800}
+.bar{height:30px;border-radius:6px;display:flex;overflow:hidden;background:var(--panel)}
+.bar i{display:block;height:100%}
+.bar .lt{background:var(--lt)}
+.rung .meta{font-size:14px;white-space:nowrap;text-align:right}
+.rung .meta s{color:var(--mut);margin-left:4px}
+.rung.on{background:var(--panel)}
+.rung:not(.on) .bar{opacity:.85}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.filters{display:grid;gap:12px;background:var(--panel);border-radius:12px;padding:14px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.frow>label{font-size:13px;color:var(--mut);width:5.5em;flex:none}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=search]{flex:1 1 200px}
+.tog{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}
+.tog input{width:20px;height:20px}
+.count{font-size:14px;color:var(--mut);margin:16px 0 6px}
+.reset{background:none;border:0;color:var(--M);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;min-height:44px}
+.list{list-style:none;margin:0;padding:0}
+.gh{font-weight:800;font-size:18px;margin:18px 0 4px;display:flex;gap:10px;align-items:baseline;border-bottom:2px solid var(--c);padding-bottom:4px}
+.gh small{font-weight:400;color:var(--mut);font-size:14px}
+.ch{display:grid;grid-template-columns:2.2em auto 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ch.my{background:color-mix(in srgb,var(--lt) 7%,var(--bg))}
+.ch.dragging{opacity:.6;outline:2px dashed var(--lt)}
+.ctl{display:flex;gap:4px;align-items:center}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px;cursor:pointer;padding:0}
+.ib:disabled{opacity:.3;cursor:default}
+.ib.add{color:var(--lt);font-weight:800;font-size:20px}
+.grip{width:28px;height:40px;display:grid;place-items:center;cursor:grab;touch-action:none;color:var(--mut);font-size:18px;user-select:none}
+.lockd{color:var(--lt);font-size:18px;width:28px;justify-content:center}
+.tags .g{background:var(--ink);color:var(--bg);font-weight:600}
+.tags .pop{background:none;padding-left:2px}
+.mineh{flex-wrap:wrap}
+.mbtn{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.mbtn .chip{min-height:36px;font-size:13.5px;padding:4px 12px}
+.mbtn .chip.on{background:var(--lt);border-color:var(--lt);color:#fff}
+.rk{font-variant-numeric:tabular-nums;color:var(--mut);text-align:right;font-size:14px}
+.logo{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:var(--c)}
+.nm{font-weight:600;line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;font-size:12.5px}
+.tags span{padding:1px 6px;border-radius:4px;background:var(--panel);color:var(--mut)}
+.tags .l-lt{background:var(--lt);color:#fff}
+.tags .hd{border:1px solid var(--line);background:none}
+.pk{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13px}
+.pk b{color:#fff;background:var(--c);border-radius:5px;padding:1px 8px;white-space:nowrap}
+.pk em{font-style:normal;color:var(--mut);white-space:nowrap;font-size:12px}
+.empty{padding:28px 0;color:var(--mut)}
+.io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.io label.chip{display:inline-flex;align-items:center}
+#ioMsg{font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:24px}
+@media(max-width:600px){.frow>label{width:100%}.ch{grid-template-columns:1.8em auto 34px minmax(0,1fr);gap:6px}.ch .pk{grid-column:4;align-items:flex-start;flex-direction:row;flex-wrap:wrap}.ctl .ib{width:32px;height:34px}.logo{width:34px;height:34px;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<section class="band">
+<h1>Balticum skaitmeninės TV kanalai</h1>
+<p class="sub">88 kanalai S–XL paketuose ir 1 kanalas, kuris yra tik teminiame pakete. Kiekvienas didesnis paketas turi visus mažesnio paketo kanalus. Paketui pasirinkti spauskite jo juostą.</p>
+<div class="ladder" id="ladder"></div>
+<div class="legend"><span style="--c:var(--lt)">Su lietuvišku garsu</span><span style="--c:var(--mut)">Kitomis kalbomis</span></div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="filters">
+<div class="frow"><label>Paketas</label><div class="frow" id="fPkg"></div></div>
+<div class="frow"><label>Kalba</label><div class="frow" id="fLang"></div></div>
+<div class="frow"><label>Žanras</label><div class="frow" id="fGen"></div></div>
+<div class="tools">
+<input type="search" id="q" placeholder="Ieškoti kanalo" aria-label="Ieškoti kanalo">
+<select id="sort" aria-label="Rūšiavimas">
+<option value="pkg">Pagal paketą, tada žiūrimumą</option>
+<option value="pop">Pagal žiūrimumą</option>
+<option value="gen">Pagal žanrą</option>
+<option value="az">Pagal pavadinimą A–Ž</option>
+</select>
+<label class="tog"><input type="checkbox" id="onlyNew"> Tik nauji pakete</label>
+<label class="tog"><input type="checkbox" id="hd"> Tik HD</label>
+<button class="reset" id="reset" type="button">Išvalyti filtrus</button>
+</div>
+</div>
+<div class="io">
+<button type="button" class="chip" id="exp">Eksportuoti eilę (.json)</button>
+<button type="button" class="chip" id="expTxt">Atsisiųsti sąrašą (.txt)</button>
+<label class="chip" for="imp">Importuoti eilę</label><input type="file" id="imp" accept=".json,application/json" hidden>
+<span id="ioMsg" role="status"></span>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<p class="note">Kanalų sąrašai ir kainos paimti iš balticum.lt 2026-12-03. Pirmoji kaina yra akcijos kaina, o perbraukta – įprasta. Jūsų eilė ir filtrai saugomi tik šiame telefone ar naršyklėje. Norėdami perkelti eilę į kitą įrenginį, naudokite eksportą ir importą. Žiūrimumo eiliškumas yra apytikslis: didieji lietuviški kanalai išrikiuoti pagal įprastus žiūrimumo duomenis, o kitų kanalų eilė yra įvertinimas, ne oficiali statistika.</p>
+</section>
+</main>
+<script>
+{
+const PK={S:{n:"S",p:"5,50 €",o:"7 €",c:"var(--S)",d:"nekoduotas"},M:{n:"M",p:"9,50 €",o:"13 €",c:"var(--M)",d:"su kortele"},L:{n:"L",p:"12,90 €",o:"15 €",c:"var(--L)",d:"su kortele"},XL:{n:"XL",p:"10 €",o:"17 €",c:"var(--XL)",d:"su kortele"},T:{n:"Tik teminiai",c:"var(--T)"}};
+const TH={K:"Kino salė",LK:"Laisvalaikio klubas",TA:"Tarptautinis"};
+const ORDER=["S","M","L","XL","T"];
+const LN={lt:"LT",en:"EN",ru:"RU",de:"DE",pl:"PL",uk:"UA",fr:"FR",lv:"LV",et:"EE",tr:"TR",es:"ES",it:"IT"};
+// [pavadinimas, bazinis paketas, teminiai, kalbos, žanras, HD, žiūrimumo balas]
+const D=[
+["TV3 HD","S","","lt","Bendras",1,100],["LNK HD","S","","lt","Bendras",1,99],["LRT Televizija HD","S","","lt","Bendras",1,98],["BTV HD","S","","lt","Bendras",1,95],["LRT Plius HD","S","","lt","Kultūra",1,93],["TV6 HD","S","","lt","Pramogos",1,92],["TV1 HD","S","","lt","Serialai",1,91],["Lietuvos rytas TV HD","S","","lt","Žinios",1,90],["TV8 HD","S","","lt","Pramogos",1,89],["Info TV HD","S","","lt","Žinios",1,88],["Sport 1 HD","S","","lt","Sportas",1,87],["Delfi TV HD","S","","lt","Žinios",1,85],["2TV","S","","lt","Muzika",0,83],["Sport 2","S","","lt","Sportas",1,82],["Balticum Televizija HD","S","","lt","Regioninis",1,78],["Kėdainių TV","S","","lt","Regioninis",1,76],["Balticum Auksinis HD","S","","lt","Filmai",1,75],["Balticum Platinum HD","S","","lt","Filmai",1,74],["Pūkas TV","S","","lt","Regioninis",0,70],["Seimas tiesiogiai","S","","lt","Žinios",0,60],["Klaipėdos TV","S","","lt","Regioninis",1,58],["Etaplius TV","S","","lt","Regioninis",0,55],
+["Go3 Sport Open","M","","lt","Sportas",1,84],["Discovery HD","M","","en ru","Dokumentika",1,81],["Kanal 7 HD","M","","ru","Pramogos",1,80],["Eurosport 1 HD","M","","en ru","Sportas",1,79],["Animal Planet HD","M","","en ru","Dokumentika",1,77],["Viasat Kino Comedy","M","","en ru","Filmai",1,73],["Duo Crime HD","M","","en lv ru","Serialai",1,72],["Duo Comedy HD","M","","en lv ru","Serialai",1,71],["Duo Drama","M","","en lv ru","Serialai",0,69],["Cartoon Network HD","M","","en ru","Vaikams",1,68],["Kidzone Max HD","M","","lt et lv ru","Vaikams",1,67],["TLC","M","","en ru","Gyvenimo būdas",1,66],["Travel HD","M","","lt en","Dokumentika",1,65],["Cartoonito HD","M","","en pl ru","Vaikams",1,64],["Eurosport 2 HD","M","","en ru","Sportas",1,63],["DocuBox HD","M","","en ru","Dokumentika",1,62],["CNN International","M","","en","Žinios",0,61],["TVP Polonia HD","M","TA","pl","Užsienio bendras",1,57],["RTL","M","","de","Užsienio bendras",0,54],["Euronews (rus.)","M","","ru","Žinios",0,53],["DW HD","M","TA","en","Žinios",1,52],["France 24 HD","M","TA","fr","Žinios",1,51],["1+1 International","M","","uk","Užsienio bendras",0,50],["Inter+","M","","uk","Užsienio bendras",0,48],["RTVI","M","","ru","Žinios",0,47],["Current Time","M","","ru","Žinios",0,46],["Deluxe Music HD","M","","de","Muzika",1,45],["Tele5","M","TA","pl","Užsienio bendras",0,44],["CGTN","M","TA","en","Žinios",0,40],
+["Setanta Sports 1 HD","L","","en ru","Sportas",1,78],["National Geographic HD","L","","en ru","Dokumentika",1,77],["Duo Star HD","L","","lt en ru","Filmai",1,76],["Viasat History HD","L","LK","en ru","Dokumentika",1,72],["Viasat Explore HD","L","LK","en ru","Dokumentika",1,66],["Viasat Nature HD","L","LK","en ru","Dokumentika",1,65],["Setanta Sports 2 HD","L","","en ru","Sportas",1,63],["FX HD","L","K","en ru","Serialai",1,62],["Food Network HD","L","LK","en ru","Gyvenimo būdas",1,60],["Dizi","L","","tr ru","Serialai",0,56],["Sky News","L","TA","en","Žinios",0,49],["Fashion & Lifestyle","L","LK","en","Gyvenimo būdas",1,42],
+["Epic Drama HD","XL","K","lt en ru","Serialai",1,74],["Filmzone HD","XL","K","lt en ru","Filmai",1,73],["Disney Channel","XL","K","en ru","Vaikams",0,70],["Disney Junior","XL","K","en ru","Vaikams",0,64],["History Channel","XL","LK","en ru","Dokumentika",0,63],["Nat Geo Wild","XL","LK","en ru","Dokumentika",0,62],["ID HD","XL","LK","en ru","Dokumentika",1,59],["FX Life HD","XL","K","en ru","Serialai",1,55],["BBC News","XL","TA","en","Žinios",0,52],["FightBox HD","XL","","en ru","Sportas",1,43],["Extreme Sports","XL","","en ru","Sportas",0,41],["4Y","XL","K","en ru","Filmai",0,40],["Al Jazeera HD","XL","TA","en","Žinios",1,39],["ProSieben","XL","TA","de","Užsienio bendras",0,38],["Sat.1","XL","TA","de","Užsienio bendras",0,37],["VOX","XL","TA","de","Užsienio bendras",0,36],["RTLZWEI","XL","TA","de","Užsienio bendras",0,35],["Kabel Eins","XL","TA","de","Užsienio bendras",0,34],["SUPER RTL","XL","TA","de","Užsienio bendras",0,33],["RAI 1 HD","XL","TA","it","Užsienio bendras",1,32],["TV5Monde Europe","XL","TA","fr","Užsienio bendras",1,31],["TVE Internacional","XL","TA","es","Užsienio bendras",0,30],["Mezzo","XL","","fr","Muzika",0,29],["Playboy HD","XL","LK","en pl","18+",1,21],["Blue Hustler","XL","K","en","18+",0,20],
+["FILMBOX+ festival","T","K","en ru","Filmai",0,38]
+];
+const CH=D.map(([n,p,t,l,g,hd,s])=>({n,p,t:t?t.split(" "):[],l:l.split(" "),g,hd:!!hd,s}));
+[...CH].sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n,"lt")).forEach((c,i)=>c.r=i+1);
+const BY=Object.fromEntries(CH.map(c=>[c.n,c]));
+const LANGS=["lt","en","ru","de","pl","uk","fr","kt"],LNAME={lt:"Lietuvių",en:"Anglų",ru:"Rusų",de:"Vokiečių",pl:"Lenkų",uk:"Ukrainiečių",fr:"Prancūzų",kt:"Kitos"};
+const gcmp=(a,b)=>(a==="18+")-(b==="18+")||a.localeCompare(b,"lt");
+const GENS=[...new Set(CH.map(c=>c.g))].sort(gcmp);
+const PKGS=[["all","Visi"],["S","S"],["M","M"],["L","L"],["XL","XL"],["K","Kino salė"],["LK","Laisvalaikio klubas"],["TA","Tarptautinis"]];
+const st={pkg:"all",lang:[],gen:[],q:"",sort:"pkg",onlyNew:false,hd:false,mine:["LRT Televizija HD","LNK HD","TV3 HD"],locked:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem("btv-f")||"{}"))}catch(e){}
+st.mine=st.mine.filter(n=>BY[n]);
+let undo=null,clearArm=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const lvl=p=>ORDER.indexOf(p);
+const inPkg=c=>{const P=st.pkg;if(P==="all")return true;if(TH[P])return c.t.includes(P);if(c.p==="T")return false;return st.onlyNew?c.p===P:lvl(c.p)<=lvl(P)};
+const hasLang=c=>!st.lang.length||st.lang.some(x=>x==="kt"?c.l.some(y=>!LANGS.includes(y)):c.l.includes(x));
+const ini=n=>n.replace(/\b(HD|TV)\b/g,"").replace(/[^\p{L}\p{N}+ ]/gu,"").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,3)||n.slice(0,2);
+function ladder(){
+const max=CH.filter(c=>c.p!=="T").length;
+$("ladder").innerHTML=["S","M","L","XL"].map(k=>{const cs=CH.filter(c=>c.p!=="T"&&lvl(c.p)<=lvl(k)),lt=cs.filter(c=>c.l.includes("lt")).length,w=cs.length/max*100;
+return `<button class="rung${st.pkg===k?" on":""}" data-p="${k}" type="button" aria-pressed="${st.pkg===k}"><b style="color:${PK[k].c}">${k}</b><span class="bar" style="width:${w}%"><i class="lt" style="width:${lt/cs.length*100}%"></i><i style="flex:1;background:${PK[k].c}"></i></span><span class="meta">${cs.length} kan. · ${lt} LT · <strong>${PK[k].p}</strong><s>${PK[k].o}</s></span></button>`}).join("");
+}
+function chips(id,items,cur,multi){
+$(id).innerHTML=items.map(([v,t])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${multi?cur.includes(v):cur===v}">${esc(t)}</button>`).join("");
+}
+function row(c,num,mine,idx){
+const P=PK[c.p];
+const info=`<span class="g">${esc(c.g)}</span>`+c.l.map(x=>`<span class="${x==="lt"?"l-lt":""}">${LN[x]||x}</span>`).join("")+(c.hd?`<span class="hd">HD</span>`:"")+`<span class="pop">žiūrimumas #${c.r}</span>`;
+let ctl="";
+if(mine&&!st.locked)ctl=`<span class="ctl"><span class="grip" data-i="${idx}" aria-label="Tempti" title="Tempti">⋮⋮</span><button type="button" class="ib" data-a="up" data-i="${idx}" aria-label="Aukštyn" ${idx===0?"disabled":""}>↑</button><button type="button" class="ib" data-a="dn" data-i="${idx}" aria-label="Žemyn" ${idx===st.mine.length-1?"disabled":""}>↓</button><button type="button" class="ib" data-a="rm" data-i="${idx}" aria-label="Išimti iš mano sąrašo">×</button></span>`;
+else if(mine)ctl=`<span class="ctl lockd" title="Užrakinta">⚿</span>`;
+else if(!st.locked)ctl=`<span class="ctl"><button type="button" class="ib add" data-a="add" data-n="${esc(c.n)}" aria-label="Įdėti į mano sąrašą">+</button></span>`;
+else ctl=`<span class="ctl"></span>`;
+return `<li class="ch${mine?" my":""}" data-i="${mine?idx:""}"><span class="rk">${num}</span>${ctl}<span class="logo" style="--c:${P.c}">${esc(ini(c.n))}</span><div><div class="nm">${esc(c.n)}</div><div class="tags">${info}</div></div><div class="pk"><b style="--c:${P.c}">${c.p==="T"?"Teminis":"nuo "+c.p}</b>${c.t.map(t=>`<em>${TH[t]}</em>`).join("")}</div></li>`;
+}
+function save(){try{localStorage.setItem("btv-f",JSON.stringify(st))}catch(e){}}
+function render(){
+save();ladder();
+chips("fPkg",PKGS,st.pkg,false);
+chips("fLang",LANGS.map(x=>[x,LNAME[x]]),st.lang,true);
+chips("fGen",GENS.map(g=>[g,g]),st.gen,true);
+$("q").value=st.q;$("sort").value=st.sort;$("onlyNew").checked=st.onlyNew;$("hd").checked=st.hd;
+$("onlyNew").disabled=!["M","L","XL"].includes(st.pkg);
+const q=st.q.trim().toLowerCase();
+const mineSet=new Set(st.mine);
+let r=CH.filter(c=>!mineSet.has(c.n)&&inPkg(c)&&hasLang(c)&&(!st.gen.length||st.gen.includes(c.g))&&(!st.hd||c.hd)&&(!q||c.n.toLowerCase().includes(q)));
+const byPop=(a,b)=>b.s-a.s||a.n.localeCompare(b.n,"lt");
+const keyFn={pkg:c=>c.p,gen:c=>c.g}[st.sort];
+if(st.sort==="az")r.sort((a,b)=>a.n.localeCompare(b.n,"lt"));
+else if(st.sort==="pkg")r.sort((a,b)=>lvl(a.p)-lvl(b.p)||byPop(a,b));
+else if(st.sort==="gen")r.sort((a,b)=>gcmp(a.g,b.g)||byPop(a,b));
+else r.sort(byPop);
+let num=0,h="";
+h+=`<li class="gh mineh" style="--c:var(--lt)">Mano eilė<small>${st.mine.length} kan.${st.locked?" · užrakinta":""}</small><span class="mbtn">`+
+(st.locked?`<button type="button" class="chip" data-a="unlock">Atrakinti</button>`:
+`<button type="button" class="chip on" data-a="lock">Užrakinti</button><button type="button" class="chip" data-a="fill">Visi LT pagal žiūrimumą</button><button type="button" class="chip" data-a="clear">${clearArm?"Tikrai išvalyti?":"Išvalyti"}</button>${undo?`<button type="button" class="chip" data-a="undo">Atšaukti</button>`:""}`)+`</span></li>`;
+if(!st.mine.length)h+=`<li class="empty">Sąrašas tuščias. Spauskite + prie kanalo, ir jis atsiras čia.</li>`;
+st.mine.forEach((n,i)=>{h+=row(BY[n],++num,true,i)});
+if(r.length){let last=null;
+for(const c of r){
+if(keyFn){const k=keyFn(c);if(k!==last){last=k;const cnt=r.filter(x=>keyFn(x)===k).length;
+if(st.sort==="pkg"){const P=PK[k];h+=`<li class="gh" style="--c:${P.c}">${k==="T"?"Tik teminiuose paketuose":(k==="S"?"S paketas":"Prideda "+k)}<small>${cnt} kan.${P.p?` · ${P.d} · ${P.p}`:""}</small></li>`}
+else h+=`<li class="gh" style="--c:var(--ink)">${esc(k)}<small>${cnt} kan.</small></li>`}}
+else if(last===null){last=1;h+=`<li class="gh" style="--c:var(--ink)">Kiti kanalai<small>${r.length} kan.</small></li>`}
+h+=row(c,++num,false)}}
+else h+=`<li class="empty">Kitų kanalų pagal šiuos filtrus nėra.</li>`;
+$("count").textContent=`Iš viso rodoma: ${num}. Jūsų eilė visada rodoma viršuje, filtrai ir rūšiavimas taikomi kitiems kanalams.`;
+$("list").innerHTML=h;
+}
+function setMine(m){undo=[...st.mine];st.mine=m;clearArm=false;render()}
+$("ladder").addEventListener("click",e=>{const b=e.target.closest(".rung");if(b){st.pkg=st.pkg===b.dataset.p?"all":b.dataset.p;render()}});
+$("fPkg").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){st.pkg=b.dataset.v;if(!["M","L","XL"].includes(st.pkg))st.onlyNew=false;render()}});
+const tog=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];
+$("fLang").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){st.lang=tog(st.lang,b.dataset.v);render()}});
+$("fGen").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){st.gen=tog(st.gen,b.dataset.v);render()}});
+$("q").addEventListener("input",e=>{st.q=e.target.value;render();$("q").focus()});
+$("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
+$("onlyNew").addEventListener("change",e=>{st.onlyNew=e.target.checked;render()});
+$("hd").addEventListener("change",e=>{st.hd=e.target.checked;render()});
+$("reset").addEventListener("click",()=>{Object.assign(st,{pkg:"all",lang:[],gen:[],q:"",sort:"pkg",onlyNew:false,hd:false});render()});
+$("list").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a,i=+b.dataset.i,m=[...st.mine];
+if(a==="lock"){st.locked=true;clearArm=false;render()}
+else if(a==="unlock"){st.locked=false;render()}
+else if(a==="add")setMine([...m,b.dataset.n]);
+else if(a==="rm"){m.splice(i,1);setMine(m)}
+else if(a==="up"&&i>0){[m[i-1],m[i]]=[m[i],m[i-1]];setMine(m)}
+else if(a==="dn"&&i<m.length-1){[m[i+1],m[i]]=[m[i],m[i+1]];setMine(m)}
+else if(a==="fill"){const lt=CH.filter(c=>c.l.includes("lt")&&!m.includes(c.n)).sort((x,y)=>y.s-x.s).map(c=>c.n);setMine([...m,...lt])}
+else if(a==="clear"){if(clearArm)setMine([]);else{clearArm=true;render()}}
+else if(a==="undo"&&undo){const u=undo;undo=null;st.mine=u;render()}});
+let drag=null;
+$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".grip");if(!g||st.locked)return;e.preventDefault();const li=g.closest("li");drag={li,from:+g.dataset.i};li.classList.add("dragging");g.setPointerCapture(e.pointerId)});
+$("list").addEventListener("pointermove",e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest("li.my");if(!t||t===drag.li)return;const r=t.getBoundingClientRect();t.parentNode.insertBefore(drag.li,e.clientY<r.top+r.height/2?t:t.nextSibling)});
+const endDrag=()=>{if(!drag)return;const order=[...$("list").querySelectorAll("li.my")].map(li=>st.mine[+li.dataset.i]);drag=null;if(order.join("|")!==st.mine.join("|"))setMine(order);else render()};
+$("list").addEventListener("pointerup",endDrag);$("list").addEventListener("pointercancel",endDrag);
+const dl=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+const msg=t=>{$("ioMsg").textContent=t};
+$("exp").addEventListener("click",()=>{dl("mano-kanalai.json",JSON.stringify({app:"balticum-kanalai",v:1,mine:st.mine,locked:st.locked},null,2),"application/json");msg("Eilė eksportuota.")});
+$("expTxt").addEventListener("click",()=>{const mineSet=new Set(st.mine);const rest=CH.filter(c=>!mineSet.has(c.n)).sort((a,b)=>lvl(a.p)-lvl(b.p)||b.s-a.s);const all=[...st.mine.map(n=>BY[n]),...rest];dl("kanalu-sarasas.txt",all.map((c,i)=>`${i+1}\t${c.n}`).join("\r\n"),"text/plain");msg("Sąrašas atsisiųstas.")});
+$("imp").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const m=(j.mine||[]).filter(n=>BY[n]);if(!m.length)throw 0;undo=[...st.mine];st.mine=m;st.locked=!!j.locked;render();msg(`Importuota kanalų: ${m.length}.`)}catch(err){msg("Šio failo nepavyko perskaityti. Pasirinkite eksportuotą .json failą.")}e.target.value=""});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sąskaitos skaičiuoklė</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00a862">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ramus, aiškus paaiškinimas, kaip meistrui ant popieriaus lapo
+   IDEA: sąmatos lapas – eilutė po eilutės nuo sąskaitos iki „lieka tau“
+   PICTURE: didelė suma žaliame lauke + juosta, kaip padalijama sąskaita
+   COLOUR and TYPE: baltas fonas, rašalas #0b0b10, žalia #00a862; Space Grotesk + Inter
+   LAYOUT: režimo jungiklis, įvestys, rezultatas, žingsniai, metų suvestinė */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f5ef);--mute:light-dark(#5a5f66,#9db5a8);--line:light-dark(#e3e6e8,#1d3328);--g:#00a862;--mist:light-dark(#eafaf2,#0d2419);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#fff,#0b1c14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+.lead{color:var(--mute);margin:0;max-width:65ch}
+.hero{background:var(--g);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.16);padding:4px;border-radius:10px;margin-bottom:12px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:8px;background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#0b0b10}
+.hero label{color:#fff}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input[type=number]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid #0b0b10;outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:12px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:#0b0b10;margin-top:1px}
+.res{background:rgba(0,0,0,.14);border-radius:14px;padding:18px}
+.res .lab{font-size:15px}
+.res .big{font-family:"Space Grotesk";font-size:clamp(44px,9vw,68px);line-height:1;font-weight:700;white-space:nowrap;margin:6px 0}
+.track{display:flex;height:22px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.25);margin-top:14px}
+.track span{display:block;height:100%}
+.k1{background:#fff}.k2{background:#0b0b10}.k3{background:#6be3ad}.k4{background:#ffb35c}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+td .how{display:block;font-size:13px;color:var(--mute);font-weight:400}
+td.n{width:2em;color:var(--g);font-family:"Space Grotesk";font-weight:700}
+tr.tot td{border-top:2px solid var(--ink);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.box .num{font-size:28px;white-space:nowrap}
+.box .t{font-size:14px;color:var(--mute)}
+.warn{color:var(--warn);font-size:14px;margin:8px 0}
+.notes{background:var(--mist)}
+.notes li{margin:6px 0}
+.hint{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.track span{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Individuali veikla pagal pažymą: kiek rašyti ir kiek liks</h1>
+<p class="lead">Kai dirbi ir pagal darbo sutartį, o šalia darai elektros ar santechnikos darbus. Skaičiuojama su 30 % išlaidų – čekių kaupti nereikia, mokesčiai mokami tik nuo to, ką uždirbai.</p>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+<div>
+<div class="seg" role="group" aria-label="Skaičiavimo būdas">
+<button id="mA" aria-pressed="true">Noriu gauti į rankas</button>
+<button id="mB" aria-pressed="false">Jau žinau sumą</button>
+</div>
+<label for="amt" id="amtLab">Kiek nori uždirbti sau už darbą (be medžiagų), €</label>
+<input id="amt" type="number" min="0" step="5" value="100">
+<label for="cost">Medžiagos ir kitos tavo išlaidos šiam darbui (pirkai pats), €</label>
+<input id="cost" type="number" min="0" step="1" value="10">
+<label class="chk"><input id="p2" type="checkbox"> Kaupiu pensijai II pakopoje (+3 % VSD)</label>
+<label class="chk"><input id="hol" type="checkbox"> Pirmieji veiklos metai – „Sodros atostogos“ (VSD nemoku)</label>
+</div>
+<div class="res">
+<div class="lab" id="resLab">Sąskaitoje rašyk</div>
+<div class="big num" id="big">–</div>
+<div id="resSub"></div>
+<div class="track" id="track"></div>
+<div class="legend"><span><i class="k1"></i>Tau</span><span><i class="k4"></i>Tavo išlaidos</span><span><i class="k2"></i>GPM</span><span><i class="k3"></i>Sodra</span></div>
+</div>
+</div></section>
+
+<main class="band"><div class="wrap">
+<h2>Kaip tai suskaičiuota, žingsnis po žingsnio</h2>
+<table><tbody id="steps"></tbody></table>
+<p class="hint" id="rule"></p>
+
+<h2 style="margin-top:32px">Per metus</h2>
+<div class="grid">
+<div class="box"><label for="jobs">Kiek tokių darbų per metus</label><input id="jobs" type="number" min="0" step="1" value="18"></div>
+<div class="box"><div class="t">Sąskaitų suma per metus</div><div class="num" id="yR">–</div></div>
+<div class="box"><div class="t">Mokesčių iki gegužės 1 d.</div><div class="num" id="yT">–</div><div class="t" id="yTs"></div></div>
+<div class="box"><div class="t">Lieka tau per metus</div><div class="num" id="yN">–</div><div class="t" id="yNs"></div></div>
+</div>
+<div id="warns"></div>
+</div></main>
+
+<section class="band notes"><div class="wrap">
+<h2>Kaip tai vyksta tikrovėje</h2>
+<ol>
+<li><b>Padarai darbą</b> ir išrašai sąskaitą faktūrą (be PVM). Įmonei – su įmonės pavadinimu ir kodu, privačiam žmogui – vardas ir pavardė.</li>
+<li><b>Įrašai pajamas</b> į apskaitos žurnalą. Patogiausia per i.APS – sąskaita ir žurnalas pildosi kartu.</li>
+<li><b>Mėnesiais be darbų</b> nieko nemoki. Kadangi esi draustas per darbdavį, minimalaus PSD nėra.</li>
+<li><b>Po metų, iki gegužės 1 d.,</b> pateiki deklaraciją Mano VMI. Ji pati suskaičiuoja GPM, VSD ir PSD nuo visų metų pajamų – sumoki.</li>
+<li><b>Atidėk pinigų:</b> nuo kiekvienos sąskaitos pasidėk tiek, kiek rodo eilutės GPM ir Sodra.</li>
+</ol>
+<p class="hint">Tarifai: GPM 5 % (kol apmokestinamosios pajamos iki 20 000 €/m.), VSD 12,52 % ir PSD 6,98 % nuo 90 % apmokestinamųjų pajamų. Virš 20 000 € GPM tarifas palaipsniui kyla iki 15 % (ties 35 000 €), virš 45 000 € apyvartos reikia registruotis PVM. Orientacinis skaičiavimas, ne mokesčių konsultacija.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=v=>(Math.round(v*100)/100).toLocaleString('lt-LT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur0=v=>Math.round(v).toLocaleString('lt-LT')+' €';
+const pct=v=>(v*100).toLocaleString('lt-LT',{maximumFractionDigits:2})+' %';
+let mode='A';
+function gpmYear(t){
+  if(t<=0)return 0;
+  if(t<=20000)return .05*t;
+  if(t<=35000)return .15*t-t*(.1-2/300000*(t-20000));
+  if(t<=42500)return t*(.15+.05*(t-35000)/7500);
+  return .2*t;
+}
+function rates(){const vsd=$('hol').checked?0:($('p2').checked?.1552:.1252);return{vsd,psd:.0698}}
+function split(R){
+  const r=rates(),TI=.7*R,base=.9*TI;
+  const g=.05*TI,v=base*r.vsd,p=base*r.psd;
+  return{R,TI,base,g,v,p,r};
+}
+function calc(){
+  const amt=Math.max(0,+$('amt').value||0),cost=Math.max(0,+$('cost').value||0);
+  const r=rates(),t=.7*.05+.7*.9*(r.vsd+r.psd);
+  const R=mode==='A'?(amt+cost)/(1-t):amt;
+  const s=split(R),net=R-cost-s.g-s.v-s.p;
+  try{localStorage.setItem('idv',JSON.stringify({mode,amt,cost,p2:$('p2').checked,hol:$('hol').checked,jobs:$('jobs').value}))}catch(e){}
+  $('amtLab').textContent=mode==='A'?'Kiek nori uždirbti sau už darbą (be medžiagų), €':'Kokią sumą rašai sąskaitoje (su medžiagomis), €';
+  $('resLab').textContent=mode==='A'?'Sąskaitoje rašyk':'Tau liks į rankas';
+  $('big').textContent=mode==='A'?Math.ceil(R)+' €':eur0(net);
+  $('resSub').textContent=mode==='A'
+    ?`Mokesčiai – ${pct(t)} sumos. Iš ${Math.ceil(R)} € tau liks ${eur0(net)}, išlaidoms ${eur0(cost)}, mokesčiams atidėk ${eur(s.g+s.v+s.p)}.`
+    :`Iš ${eur0(R)} sąskaitos: mokesčiams atidėk ${eur(s.g+s.v+s.p)} (${pct(t)}), išlaidoms ${eur0(cost)}.`;
+  const w=v=>R>0?Math.max(0,v/R*100).toFixed(1)+'%':'0%';
+  $('track').innerHTML=`<span class="k1" style="width:${w(net)}"></span><span class="k4" style="width:${w(cost)}"></span><span class="k2" style="width:${w(s.g)}"></span><span class="k3" style="width:${w(s.v+s.p)}"></span>`;
+  const rows=[
+    ['Sąskaita klientui','Visa suma, kurią sumoka klientas',R],
+    ['30 % išlaidų – neapmokestinama',`${eur(R)} × 30 %. Ši dalis atimama automatiškai, čekių nereikia`,-.3*R],
+    ['Apmokestinamosios pajamos',`${eur(R)} × 70 %`,s.TI],
+    ['GPM (pajamų mokestis)',`${eur(s.TI)} × 5 %`,-s.g],
+    ['Sodros bazė',`${eur(s.TI)} × 90 % – nuo šios sumos skaičiuoja Sodra (tik informacijai)`,s.base],
+    ['VSD (pensijai ir kt.)',r.vsd?`${eur(s.base)} × ${pct(r.vsd)}`:'Sodros atostogos – 0',-s.v],
+    ['PSD (sveikatos draudimas)',`${eur(s.base)} × 6,98 %`,-s.p],
+    ['Tavo realios išlaidos','Medžiagos, kuras – grąžini sau iš sąskaitos sumos',-cost]
+  ];
+  $('steps').innerHTML=rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td>${x[0]}<span class="how">${x[1]}</span></td><td>${eur(x[2])}</td></tr>`).join('')+
+    `<tr class="tot"><td></td><td>Lieka tau į rankas<span class="how">1 – 4 – 6 – 7 – 8 eilutės (2, 3 ir 5 – tik tarpiniai skaičiai)</span></td><td>${eur(net)}</td></tr>`;
+  $('rule').textContent=`Trumpai: suma klientui = (į rankas + išlaidos) ÷ ${(1-t).toLocaleString('lt-LT',{maximumFractionDigits:4})}. Mokesčiai sudaro ${pct(t)} sąskaitos sumos.`;
+  const jobs=Math.max(0,+$('jobs').value||0),YR=R*jobs,YTI=.7*YR,Yb=Math.min(.9*YTI,99422.45);
+  const Yg=gpmYear(YTI),Ys=Yb*(r.vsd+r.psd),Yn=YR-cost*jobs-Yg-Ys;
+  $('yR').textContent=eur0(YR);
+  $('yT').textContent=eur0(Yg+Ys);
+  $('yTs').textContent=`GPM ${eur0(Yg)} · Sodra ${eur0(Ys)}`;
+  $('yN').textContent=eur0(Yn);
+  $('yNs').textContent=jobs?`vidutiniškai ${eur0(Yn/12)} per mėnesį`:'';
+  const warns=[];
+  if(YTI>20000)warns.push('Apmokestinamosios pajamos viršija 20 000 € – GPM tarifas jau didesnis nei 5 %, metų suma suskaičiuota pagal didesnį tarifą. Viršuje rodoma vieno darbo kaina tada šiek tiek per maža.');
+  if(YR>45000)warns.push('Metų apyvarta viršija 45 000 € – reikės registruotis PVM mokėtoju, ir kainos klientams pabrangs 21 %.');
+  $('warns').innerHTML=warns.map(x=>`<p class="warn">${x}</p>`).join('');
+}
+function setMode(m){
+  const prevR=+$('big').textContent.replace(/[^\d]/g,'')||0;
+  if(m!==mode&&m==='B'&&prevR)$('amt').value=prevR;
+  mode=m;$('mA').setAttribute('aria-pressed',m==='A');$('mB').setAttribute('aria-pressed',m==='B');calc();
+}
+try{const s=JSON.parse(localStorage.getItem('idv')||'null');if(s){mode=s.mode||'A';$('amt').value=s.amt;$('cost').value=s.cost;$('p2').checked=!!s.p2;$('hol').checked=!!s.hol;if(s.jobs!=null)$('jobs').value=s.jobs;$('mA').setAttribute('aria-pressed',mode==='A');$('mB').setAttribute('aria-pressed',mode==='B')}}catch(e){}
+$('mA').addEventListener('click',()=>setMode('A'));
+$('mB').addEventListener('click',()=>setMode('B'));
+for(const k of ['amt','cost','p2','hol','jobs']){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)}
+calc();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
