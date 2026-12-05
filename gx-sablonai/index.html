@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schemų elementų generatorius</title>
+<meta name="theme-color" content="#0369a1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://jonis.term.lt/files/elements/gx/elements.css">
+<style>
+:root{color-scheme:light;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f6f8fb;--acc:#0369a1;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+h1{font-size:24px;margin:0}
+.ver{font:600 12px ui-monospace,Consolas,monospace;color:var(--mute)}
+.site{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:14px}
+select,input{font:14px system-ui;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.lay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.lay{grid-template-columns:1fr}}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.grp{font:700 11px/1 system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:12px 6px 6px}
+.grp:first-child{margin-top:4px}
+:where(.sc-el){position:relative;display:inline-block;vertical-align:middle}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.items button{all:unset;cursor:pointer;overflow:hidden;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:2px solid transparent;border-radius:10px;background:#f8fafc;font:600 12px system-ui;color:#334155;text-align:center}
+.items button:hover{background:#f0f9ff}
+.items button.sel{border-color:#0ea5e9;background:#f0f9ff;color:var(--acc)}
+.ico{height:48px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;position:relative}
+.ico .sc-el{zoom:.5}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.panel h2{font-size:18px;margin:0 0 4px}
+.hint{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.fields{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 10px;align-items:center;margin:10px 0}
+.fields label{font-weight:600;font-size:13.5px;color:#334155}
+.looks{display:flex;flex-wrap:wrap;gap:6px}
+.looks button{all:unset;cursor:pointer;padding:6px 10px;border-radius:99px;border:1px solid #cbd5e1;font:600 13px system-ui;color:#334155;background:#fff}
+.looks button.sel{background:#0369a1;border-color:#0369a1;color:#fff}
+.chk{display:flex;flex-wrap:wrap;gap:4px 12px;max-height:170px;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;font-size:13px}
+.chk label{display:flex;gap:5px;align-items:center;font-weight:400;white-space:nowrap}
+input[type=checkbox]{width:auto;accent-color:#0369a1}
+.pv{background:#eef2f7;border-radius:12px;min-height:170px;display:flex;align-items:center;justify-content:center;padding:30px 18px 18px;margin:12px 0;position:relative;overflow:hidden;isolation:isolate}
+.pv .st{position:absolute;right:10px;top:8px;font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.out{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 10px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.out .k{font-weight:600;font-size:13.5px;color:#334155;padding-top:6px}
+.out code{display:block;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:7px 10px;font:12.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.out code.empty{background:#f1f5f9;color:var(--mute)}
+.cp{all:unset;cursor:pointer;font:600 12.5px system-ui;color:#fff;background:#0369a1;border-radius:7px;padding:6px 10px;margin-top:2px}
+.cp.ok{background:#16a34a}
+.steps{margin:12px 0 0;padding-left:20px;color:#334155;font-size:13.5px}
+.steps li{margin:3px 0}
+footer{color:var(--mute);font-size:12.5px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Schemų elementų generatorius</h1>
+  <span class="ver" id="ver"></span>
+  <div class="site"><span>Valdiklis:</span><select id="site" style="width:auto"></select></div>
+</header>
+<div class="lay">
+  <nav class="pick" id="pick" aria-label="Elementai"></nav>
+  <section class="panel">
+    <h2 id="title"></h2>
+    <p class="hint" id="hint"></p>
+    <div class="fields" id="fields"></div>
+    <div class="pv"><div class="st"><label><input type="checkbox" id="onSim" checked> rodyti įjungtą</label></div><div id="sc-main" style="display:contents"><div id="preview"></div></div></div>
+    <div class="out" id="out"></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+</div>
+<footer>Išvaizda imama tiesiai iš temos „Modernus (gx)“ serveryje (jonis.term.lt/files/elements/gx/elements.css), todėl peržiūra atitinka tai, ką matysite schemoje. Reikšmės peržiūroje – pavyzdinės.</footer>
+</main>
+<script>
+const VERSION='v1.0 · 12-05';
+document.getElementById('ver').textContent=VERSION;
+
+/* ---------- valdiklių duomenys ---------- */
+const SITES={
+ gx:{name:'gx.term.lt',ctrlId:1,
+  T:{T01:'Daikin Outdoor R32 Out',T02:'Daikin Outdoor R32 In',T03:'Daikin Indoor R32 In',T04:'Daikin Indoor R32 Out',T05:'Daikin Out',T06:'Daikin In',T07:'Ežio viršus',T08:'Ežio apačia',T09:'Malkinis Out',T10:'Malkinis In',T11:'PID Out',T12:'PID In',T13:'Boilerio In',T14:'Boilerio Out',T15:'Boilerio viršus',T16:'Boilerio vidurys',T17:'Boilerio apačia',T18:'Saulė In',T19:'Saulė Out',T20:'Saulė',T21:'Laukas',T22:'Mamos kambarys',T23:'Koridorius',T24:'Vonia',T25:'Tamburo grindys',T26:'Mano kambarys',T27:'Svetainė',T28:'Virtuvė'},
+  O:{O01:'PID grindų',O02:'PID grindų',O03:'Daikin start',O05:'Grindų siurblys',O07:'Katilo siurblys',O10:'Boilerio siurblys',O11:'Kiemo apšvietimas',O16:'Svetainė',O17:'Virtuvė',O18:'Koridorius',O20:'Mano kambarys',O21:'Mamos kambarys',O22:'Vonia',O23:'Boileris virtualus',O24:'2ND virtualus',O25:'Malkinis dega',O26:'Daikin boilerio telemetrija'},
+  loops:[{n:1,name:'Koridorius',T:'T23',O:'O18',pic:'flr'},{n:2,name:'Mamos',T:'T22',O:'O21',pic:'flr'},{n:3,name:'Vonia',T:'T24',O:'O22',pic:'flr'},{n:4,name:'Mano',T:'T26',O:'O20',pic:'flr'},{n:5,name:'Svetainė',T:'T27',O:'O16',pic:'rad'},{n:6,name:'Virtuvė',T:'T28',O:'O17',pic:'rad'}]}
+};
+const LOOP_PROC='1.JTHERM.loopCombinedChange';
+const LOOP_PROC_NAME='Gx: Kontūro valdymas (režimas, temperatūros, kalendorius)';
+
+/* ---------- elementai ---------- */
+const bit=o=>`(floor({${o}}/2)-2*floor({${o}}/4))`;
+const OUTVIS=[['el-gx-pump','Siurblys'],['el-gx-heat','Namelis'],['el-gx-dhw','Lašelis'],['el-gx-fire','Ugnelė (dega)'],['el-gx-divert','Vožtuvas'],['el-gx-rad-h','Radiatorius ═'],['el-gx-rad-v','Radiatorius ║'],['el-gx-floor','Grindys'],['el-gx-lamp','Lemputė'],['el-gx-light','Šviestuvas'],['el-gx-wall-l','Sieninis kairė'],['el-gx-wall-r','Sieninis dešinė'],['el-gx-ceiling','Lubinis'],['el-gx-floorlamp','Toršeras']];
+const LIGHTS=['el-gx-light','el-gx-wall-l','el-gx-wall-r','el-gx-ceiling','el-gx-floorlamp'];
+const EL=[
+ {grp:'Šildymas ir įrenginiai'},
+ ...OUTVIS.map(([c,n])=>({id:c,name:n,cls:c,kind:'out'})),
+ {grp:'Kontūrai'},
+ {id:'loop',name:'Kontūras',cls:'el-gx-loop',kind:'loop',looks:[['el-gx-loop','Kortelė'],['el-gx-loop-chip','Burbulas'],['el-gx-loop-pill','Kompaktiškas']]},
+ {grp:'Davikliai'},
+ {id:'temp',name:'Daviklis',cls:'el-gx-temp',kind:'temp',looks:[['el-gx-temp','Didelis'],['el-gx-temp-mini','Mažas su žyme'],['el-gx-temp-bar','Su juosta']]},
+ {id:'delta',name:'Skirtumas Δ',cls:'el-gx-delta',kind:'delta'},
+ {id:'flame',name:'Ugnelė pagal t°',cls:'el-gx-flame',kind:'flame'},
+ {id:'bar',name:'Stulpelis',cls:'el-gx-bar',kind:'gauge'},
+ {grp:'Informacija'},
+ {id:'weather',name:'Orai',cls:'el-gx-weather',kind:'weather'},
+ {id:'boiler',name:'Boilerio kW / %',cls:'el-gx-boiler',kind:'boiler'},
+ {id:'radsum',name:'Radiatorius (keli kontūrai)',cls:'el-gx-radsum',kind:'radsum'},
+ {id:'h',name:'Antraštė',cls:'el-gx-h',kind:'txt'},
+ {id:'title',name:'Pavadinimas',cls:'el-gx-title',kind:'txt'},
+ {id:'card',name:'Kortelė',cls:'el-gx-card',kind:'txt'},
+ {id:'chip',name:'Užrašas',cls:'el-gx-chip',kind:'txt'},
+];
+
+/* ---------- būsena ---------- */
+let S=SITES.gx, cur=EL[1], st={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const opts=(obj,v)=>Object.entries(obj).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${k} ${esc(n)}</option>`).join('');
+const firstT=pref=>pref&&S.T[pref]?pref:Object.keys(S.T)[0];
+
+$('site').innerHTML=Object.entries(SITES).map(([k,s])=>`<option value="${k}">${s.name}</option>`).join('');
+$('site').onchange=e=>{S=SITES[e.target.value];select(cur.id)};
+
+/* ---------- peržiūros imitacija ---------- */
+const SAMPLE={T21:-3.2,T09:62,T15:51.3,T05:37.7,T06:34.8,T01:50.4};
+const tv=t=>SAMPLE[t]??(S.loops.find(l=>l.T===t)?22.1:40.5);
+const fmt=v=>(Math.round(v*10)/10).toFixed(1);
+function fill(tpl,param){
+  const on=$('onSim').checked;
+  let s=tpl.replace(/\{Fl(\d)_Fz\}/g,'21.5').replace(/\{Fl(\d)_GK\}/g,'2')
+   .replace(/\{(T\d\d)\}/g,(m,t)=>fmt(tv(t))).replace(/\{(O\d\d)\}/g,()=>on?3:0)
+   .replace(/\{val\}/g,param&&/^T/.test(param)?fmt(tv(param)):'21.5').replace(/\{time\}/g,'22:10');
+  return s.replace(/M\[([^\]]*)\]/g,(m,e)=>{try{return String(Function('min','max','round','floor','format','return ('+e+')')(Math.min,Math.max,Math.round,Math.floor,x=>(Math.round(x*100)/100).toFixed(2)))}catch(x){return '?'}});
+}
+function render(r){
+  const on=$('onSim').checked;
+  if(r.type==='temp'){const v=tv(r.param);return `<div class="sc-el ${r.cls}"><div class="temp-val">${fill(r.tpl,r.param)}</div><div class="temp-bar"><div style="width:${Math.max(5,Math.min(100,v*1.4))}%;background-color:#35ca00"></div></div></div>`}
+  if(r.type==='color-gauge')return `<div class="sc-el ${r.cls}" style="height:90px"><div class="gauge-bg"></div><div class="gauge-bar" style="height:55%;background-color:#009900"></div></div>`;
+  if(r.type==='output'||r.type==='pump'||r.type==='light')return `<div class="sc-el ${r.cls}${on?' on':''}"><div></div></div>`;
+  return `<div class="sc-el ${r.cls}"><div><span>${fill(r.tpl,r.param)}</span></div></div>`;
+}
+
+/* ---------- rezultatas ---------- */
+function build(){
+  const e=cur, cls=st.look||e.cls, r={cls,type:'text',param:'',tpl:'',proc:'',args:''};
+  switch(e.kind){
+   case 'out':{const os=st.outs||[];
+     if(os.length<=1){r.type=LIGHTS.includes(cls)?'light':'output';r.param=os[0]||'';}
+     else{r.type='text';r.tpl=`<i class=qM[min(1,${os.map(bit).join('+')})]></i>`;}
+     break}
+   case 'loop':{const L=S.loops.find(l=>l.n==st.N);const T=st.T,O=st.O,N=st.N,pic=st.pic;
+     r.type='button';r.proc=LOOP_PROC_NAME;r.args=`ctrlId = ${S.ctrlId}, loopNumber = ${N}`;
+     r.tpl=`<span class=lc><b class=lr style=--p:M[min(100,max(3,round(({${T}}-{Fl${N}_Fz}+0.3)*100/0.6)))]><b class=lt>{${T}}°</b><small><i class=gb-{Fl${N}_GK}></i>{Fl${N}_Fz}°</small><b class=ch></b></b><span class=lx><b class=ln>${st.name}</b><b class=gk-{Fl${N}_GK}></b><i class=p-${pic}></i></span><i class=k-M[min(1,max(0,floor({${T}}-{Fl${N}_Fz}+0.3)+1))]></i><i class=qM[floor({${O}}/2)-2*floor({${O}}/4)]></i></span>`;
+     break}
+   case 'temp':{const T=st.T;
+     if(cls==='el-gx-temp'){r.tpl=`<span class=t-M[{${T}}]></span>{${T}}°`}
+     else if(cls==='el-gx-temp-mini'){r.tpl=`<small>${T}</small>{${T}}°<i class=t-M[{${T}}]></i>`}
+     else{r.type='temp';r.param=T;r.tpl=`<small>${T}</small>{val}°<i class=t-M[{${T}}]></i>`}
+     break}
+   case 'delta':r.tpl=`M[format({${st.A}}-{${st.B}})]`;break;
+   case 'flame':r.tpl=`<b class=kf style=--t:{${st.T}}></b>`;break;
+   case 'gauge':r.type='color-gauge';r.param=st.T;break;
+   case 'weather':r.param=st.T;r.tpl=`<b class=kl>{time}</b><span class=o-M[{${st.T}}]></span>{val}°C`;break;
+   case 'boiler':r.tpl=`<b class=bt>${st.name}</b><b class=bk>M[format(({${st.T}}-28)*0.25*1.2)] kW/h</b><b class=bp>M[min(100,round(max(0,({${st.T}}-15)*100/45)))]%</b>`;break;
+   case 'radsum':{const os=st.outs||[];r.tpl=`<i class=qM[min(1,${(os.length?os:['O16']).map(bit).join('+')})]></i>`;break}
+   case 'txt':r.tpl=st.text;break;
+  }
+  return r;
+}
+function update(){
+  const r=build();
+  $('preview').innerHTML=render(r);
+  const rows=[['Tipas',r.type],['Parametras',r.param],['Šablonas',r.tpl],['CSS klasė',r.cls]];
+  if(r.proc){rows.push(['Kontrolerio procedūra',r.proc]);rows.push(['Argumentai',r.args])}
+  $('out').innerHTML=rows.map(([k,v],i)=>`<div class="k">${k}</div><code class="${v?'':'empty'}" id="v${i}">${v?esc(v):'– palikite tuščią –'}</code>${v?`<button class="cp" data-i="${i}">Kopijuoti</button>`:'<span></span>'}`).join('');
+  $('out').querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const v=rows[b.dataset.i][1];try{await navigator.clipboard.writeText(v)}catch(x){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Nukopijuota';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopijuoti';b.classList.remove('ok')},1400)});
+  const steps=['Konstruktoriuje pasirinkite „Elementų tema: Modernus (gx)“ ir nutempkite elementą (arba paimkite bet kurį ir pakeiskite laukus).','Elemento lange užpildykite laukus kaip parodyta: „Tipas“, „Parametras“, „Šablonas“, „CSS klasė“.'];
+  if(r.proc)steps.push('Lauke „Kontrolerio procedūra“ pasirinkite „'+r.proc+'“ ir įrašykite argumentus: '+r.args+'.');
+  if(cur.kind==='out'&&(st.outs||[]).length>1)steps.push('Pasirinkote kelis išėjimus, todėl tipas „text“ ir šablonas su formule: elementas švies, kai įjungtas bent vienas.');
+  steps.push('Išsaugokite.');
+  $('steps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');
+}
+$('onSim').onchange=update;
+
+/* ---------- laukai ---------- */
+function fieldsFor(e){
+  const f=[];st={look:e.looks?e.looks[0][0]:e.cls};
+  const sel=(id,obj,v)=>{st[id]=v;return `<select data-k="${id}">${opts(obj,v)}</select>`};
+  const inp=(id,v)=>{st[id]=v;return `<input data-k="${id}" value="${esc(v)}">`};
+  if(e.looks)f.push(['Išvaizda',`<div class="looks">${e.looks.map(([c,n],i)=>`<button type="button" data-look="${c}" class="${i?'':'sel'}">${n}</button>`).join('')}</div>`]);
+  switch(e.kind){
+   case 'out':case 'radsum':{const def=e.kind==='radsum'?['O16','O17']:[e.cls==='el-gx-floor'?'O05':e.cls==='el-gx-pump'?'O07':e.cls==='el-gx-heat'?'O03':e.cls==='el-gx-dhw'?'O26':e.cls==='el-gx-fire'?'O25':LIGHTS.includes(e.cls)?'O11':'O16'].filter(o=>S.O[o]);
+     st.outs=def;f.push(['Išėjimas (-ai)',`<div class="chk">${Object.entries(S.O).map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${def.includes(k)?' checked':''}>${k} ${esc(n)}</label>`).join('')}</div>`]);
+     f.push(['','<small style="color:#64748b">Vienas išėjimas – paprastas elementas. Keli – švies, kai įjungtas bent vienas.</small>']);break}
+   case 'loop':{const L=S.loops[S.loops.length>4?4:0];st.N=L.n;st.T=L.T;st.O=L.O;st.name=L.name;st.pic=L.pic;
+     f.push(['Kontūras',`<select data-k="N">${S.loops.map(l=>`<option value="${l.n}"${l.n===L.n?' selected':''}>${l.n}. ${esc(l.name)}</option>`).join('')}</select>`]);
+     f.push(['Daviklis',sel('T',S.T,L.T)]);f.push(['Išėjimas',sel('O',S.O,L.O)]);f.push(['Pavadinimas',inp('name',L.name)]);
+     f.push(['Paveikslėlis',`<select data-k="pic"><option value="flr"${L.pic==='flr'?' selected':''}>Grindys</option><option value="rad"${L.pic==='rad'?' selected':''}>Radiatorius</option><option value="none">Be paveikslėlio</option></select>`]);break}
+   case 'temp':case 'flame':case 'gauge':case 'weather':f.push(['Daviklis',sel('T',S.T,firstT({temp:'T27',flame:'T09',gauge:'T15',weather:'T21'}[e.kind]))]);break;
+   case 'delta':f.push(['Iš',sel('A',S.T,firstT('T05'))]);f.push(['Atimti',sel('B',S.T,firstT('T06'))]);break;
+   case 'boiler':f.push(['Daviklis',sel('T',S.T,firstT('T15'))]);f.push(['Užrašas',inp('name','Boileris')]);break;
+   case 'txt':f.push(['Tekstas',inp('text',{h:'Šildymo kontūrai',title:'Katilinė',card:'Malkinis {T09}°',chip:'Laukas {T21}°'}[e.id])]);f.push(['','<small style="color:#64748b">Galima įterpti reikšmes, pvz. {T09} arba M[format({T05}-{T06})].</small>']);break;
+  }
+  return f;
+}
+function select(id){
+  cur=EL.find(x=>x.id===id);
+  document.querySelectorAll('.items button').forEach(b=>b.classList.toggle('sel',b.dataset.id===id));
+  $('title').textContent=cur.name;
+  $('hint').textContent={out:'Paprastas elementas pagal išėjimą (pvz. siurblys, radiatorius). Pažymėkite kelis išėjimus, jei turi šviesti pagal bet kurį iš jų.',loop:'Kontūro valdymas: paspaudus atsidaro režimo, temperatūrų ir kalendoriaus langas. Pasirinkus kontūrą, daviklis, išėjimas ir pavadinimas užsipildo patys.',temp:'Temperatūros daviklis. Spalva: iki 16° mėlyna, 16–29.9° žalia, 30–44.9° oranžinė, nuo 45° raudona.',delta:'Dviejų daviklių skirtumas, pvz. paduodamas – grįžtamas.',flame:'Ugnelė, kuri auga ir ryškėja kylant temperatūrai.',gauge:'Vertikalus stulpelis pagal reikšmę.',weather:'Laikrodis ir lauko temperatūra.',boiler:'Boilerio sukaupta energija ir užpildymas procentais.',radsum:'Vienas radiatorius principinėje schemoje, šviečia, kai šildo bent vienas pažymėtas kontūras.',txt:'Tekstinis elementas.'}[cur.kind]||'';
+  const f=fieldsFor(cur);
+  $('fields').innerHTML=f.map(([l,h])=>`<label>${l}</label><div>${h}</div>`).join('');
+  $('fields').querySelectorAll('[data-k]').forEach(x=>x.addEventListener('input',()=>{st[x.dataset.k]=x.value;
+     if(x.dataset.k==='N'){const L=S.loops.find(l=>l.n==x.value);Object.assign(st,{T:L.T,O:L.O,name:L.name,pic:L.pic});['T','O','name','pic'].forEach(k=>{const q=$('fields').querySelector(`[data-k="${k}"]`);if(q)q.value=st[k]})}
+     update()}));
+  $('fields').querySelectorAll('[data-o]').forEach(x=>x.onchange=()=>{st.outs=[...$('fields').querySelectorAll('[data-o]:checked')].map(c=>c.dataset.o);update()});
+  $('fields').querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{st.look=b.dataset.look;$('fields').querySelectorAll('[data-look]').forEach(x=>x.classList.toggle('sel',x===b));update()});
+  update();
+}
+
+/* ---------- elementų sąrašas su paveikslėliais ---------- */
+function icon(e){
+  const c=e.looks?e.looks[0][0]:e.cls;
+  if(e.kind==='out')return `<div class="sc-el ${c} on"><div></div></div>`;
+  const prev={loop:`<div class="sc-el el-gx-loop-chip"><div><span><span class=lc><b class=lr style=--p:60><b class=lt>21.5°</b></b><i class=k-1></i></span></span></div></div>`,
+   temp:`<div class="sc-el el-gx-temp"><div><span><span class="t-21.5"></span>21.5°</span></div></div>`,
+   delta:`<div class="sc-el el-gx-delta"><div><span>2.90</span></div></div>`,
+   flame:`<div class="sc-el el-gx-flame"><div><span><b class=kf style="--t:60"></b></span></div></div>`,
+   gauge:`<div class="sc-el el-gx-bar" style="height:70px"><div class="gauge-bg"></div><div class="gauge-bar" style="height:55%;background-color:#009900"></div></div>`,
+   weather:`<div class="sc-el el-gx-weather" style="width:150px;font-size:30px"><div><span>20.8°C</span></div></div>`,
+   boiler:`<div class="sc-el el-gx-boiler"><div><span><b class=bt>Boileris</b><b class=bk>5.8 kW/h</b></span></div></div>`,
+   radsum:`<div class="sc-el el-gx-radsum"><div><span><i class=q1></i></span></div></div>`,
+   txt:`<div class="sc-el ${c}"><div><span>${{h:'ANTRAŠTĖ',title:'Katilinė',card:'Kortelė',chip:'Užrašas'}[e.id]}</span></div></div>`}[e.kind];
+  return prev||'';
+}
+let html='',open=false;
+EL.forEach(e=>{if(e.grp){if(open)html+='</div>';html+=`<div class="grp">${e.grp}</div><div class="items">`;open=true}else html+=`<button type="button" data-id="${e.id}"><span class="ico"><span id="sc-main" style="display:contents">${icon(e)}</span></span>${esc(e.name)}</button>`});
+$('pick').innerHTML=html+'</div>';
+$('pick').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>select(b.dataset.id));
+select('loop');
+</script>
+</body>
+</html>

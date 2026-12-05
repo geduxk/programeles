@@ -6,6 +6,7 @@ Telefonui pritaikytos programėlės (PWA), kurias talpina GitHub Pages.
 |---|---|---|
 | `balticum-kanalai/` | Balticum TV kanalai | https://geduxk.github.io/programeles/balticum-kanalai/ |
 | `skaiciuokle/` | Sąskaitos skaičiuoklė | https://geduxk.github.io/programeles/skaiciuokle/ |
+| `gx-sablonai/` | Schemų elementų generatorius | https://geduxk.github.io/programeles/gx-sablonai/ |
 
 Pagrindinis puslapis (`index.html`) yra visų programėlių sąrašas. Kiekviena nauja programėlė dedama į atskirą aplanką ir įrašoma į šį sąrašą.
 
@@ -16,3 +17,4 @@ Kiekviena programėlė viršuje rodo savo versiją (pvz., `v1.2 · 12-03`). Po k
 - balticum-kanalai v1.2 (2026-12-03): rodoma versija.
 - balticum-kanalai v1.1 (2026-12-03): pritaikyta telefonui.
 - balticum-kanalai v1.0 (2026-12-03): pirmoji versija.
+- gx-sablonai v1.0 (2026-12-05): pirmoji versija (gx valdiklis, tema „Modernus (gx)“).
