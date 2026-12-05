@@ -60,7 +60,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 <header>
   <h1>Schemų elementų generatorius</h1>
   <span class="ver" id="ver"></span>
-  <div class="site"><span>Valdiklis:</span><select id="site" style="width:auto"></select></div>
+  <label class="site" style="margin-left:auto"><input type="checkbox" id="allP"> ir be pavadinimų</label><div class="site" style="margin-left:0"><span>Valdiklis:</span><select id="site" style="width:auto"></select></div>
 </header>
 <div class="lay">
   <nav class="pick" id="pick" aria-label="Elementai"></nav>
@@ -90,7 +90,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   <p style="font-size:12.5px;color:#64748b;margin:10px 0 0">Duomenys saugomi tik šioje naršyklėje. Kontūrų daviklius, išėjimus ir pavadinimus nustatykite vieną kartą elemento „Kontūras“ laukuose – jie įsimenami.</p>
 </dialog>
 <script>
-const VERSION='v1.1 · 12-05';
+const VERSION='v1.2 · 12-05';
 document.getElementById('ver').textContent=VERSION;
 
 /* ---------- valdiklių duomenys ---------- */
@@ -138,11 +138,12 @@ function grabFn(){var s=document.getElementById('e-ctrl_param');if(!s){alert('At
  var T=[],O=[],X=[],F={},c=1,pn='',p=document.getElementById('e-procedure');
  if(p){for(var i=0;i<p.options.length;i++){var m=p.options[i].value.match(/^(\d+)\.JTHERM\.loopCombinedChange/);if(m){c=m[1];pn=p.options[i].text}}}
  for(var i=0;i<s.options.length;i++){var o=s.options[i],v=o.value;if(!v)continue;var t=o.text.replace(v,'').trim(),nm=!/^\[.*\]$/.test(t),e=q(v)+':'+q(nm?t:'');
-  if(/^T\d+$/.test(v)){if(nm)T.push(e)}else if(/^O\d+$/.test(v)){if(nm)O.push(e)}else{X.push(e);var f=v.match(/^Fl(\d+)_/);if(f)F[f[1]]=1}}
+  if(/^T\d+$/.test(v)){T.push(e)}else if(/^O\d+$/.test(v)){O.push(e)}else{X.push(e);var f=v.match(/^Fl(\d+)_/);if(f)F[f[1]]=1}}
  var L=[];for(var n in F)L.push('{"n":'+n+',"name":"Kontūras '+n+'","T":"","O":"","pic":"flr"}');
  var j='{"name":'+q(location.host)+',"ctrlId":'+c+',"procName":'+q(pn)+',"T":{'+T.join(',')+'},"O":{'+O.join(',')+'},"X":{'+X.join(',')+'},"loops":['+L.join(',')+']}';
  var a=document.createElement('textarea');a.value=j;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();
- alert('Nukopijuota: '+T.length+' daviklių, '+O.length+' išėjimų, '+L.length+' kontūrų. Grįžkite į generatorių ir įklijuokite.')}
+ var nT=0,nO=0;for(var i=0;i<T.length;i++)if(!/:""$/.test(T[i]))nT++;for(var i=0;i<O.length;i++)if(!/:""$/.test(O[i]))nO++;
+ alert('Nukopijuota: '+T.length+' daviklių ('+nT+' su pavadinimais), '+O.length+' išėjimų ('+nO+' su pavadinimais), '+L.length+' kontūrų. Grįžkite į generatorių ir įklijuokite.')}
 const GRAB='('+grabFn.toString()+')()';
 function openImport(){const d=$('imp');$('bm').href='javascript:'+encodeURIComponent(GRAB);$('grab').textContent=GRAB;$('paste').value='';$('impMsg').textContent='';d.showModal()}
 function doImport(){try{const o=JSON.parse($('paste').value.trim());if(!o.T||!o.O)throw 0;const k=String(o.name||'valdiklis').replace(/[^a-z0-9.-]/gi,'_');
@@ -153,8 +154,11 @@ function doImport(){try{const o=JSON.parse($('paste').value.trim());if(!o.T||!o.
 let S=SITES.gx, cur=EL[1], st={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const opts=(obj,v)=>Object.entries(obj).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${k} ${esc(n)}</option>`).join('');
-const firstT=pref=>pref&&S.T[pref]?pref:Object.keys(S.T)[0];
+let showAll=false;
+const named=obj=>Object.values(obj).some(n=>n);
+const vis=obj=>Object.fromEntries(Object.entries(obj).filter(([k,n])=>n||showAll||!named(obj)));
+const opts=(obj,v)=>Object.entries(vis(obj)).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${k} ${n?esc(n):'—'}</option>`).join('');
+const firstT=pref=>pref&&S.T[pref]!==undefined?pref:Object.keys(vis(S.T))[0];
 const ALL=()=>Object.assign({},S.T,S.O,S.X||{});
 
 function siteList(sel){$('site').innerHTML=Object.entries(SITES).map(([k,s])=>`<option value="${k}"${k===sel?' selected':''}>${esc(s.name)}</option>`).join('')+'<option value="+">+ Pridėti valdiklį…</option>'}
@@ -236,6 +240,7 @@ function update(){
   $('steps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');
 }
 $('onSim').onchange=update;
+$('allP').onchange=e=>{showAll=e.target.checked;select(cur.id)};
 
 /* ---------- laukai ---------- */
 function fieldsFor(e){
@@ -244,8 +249,8 @@ function fieldsFor(e){
   const inp=(id,v)=>{st[id]=v;return `<input data-k="${id}" value="${esc(v)}">`};
   if(e.looks)f.push(['Išvaizda',`<div class="looks">${e.looks.map(([c,n],i)=>`<button type="button" data-look="${c}" class="${i?'':'sel'}">${n}</button>`).join('')}</div>`]);
   switch(e.kind){
-   case 'out':case 'radsum':{const def=e.kind==='radsum'?['O16','O17']:[e.cls==='el-gx-floor'?'O05':e.cls==='el-gx-pump'?'O07':e.cls==='el-gx-heat'?'O03':e.cls==='el-gx-dhw'?'O26':e.cls==='el-gx-fire'?'O25':LIGHTS.includes(e.cls)?'O11':'O16'].filter(o=>S.O[o]);
-     st.outs=def;f.push(['Išėjimas (-ai)',`<div class="chk">${Object.entries(S.O).map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${def.includes(k)?' checked':''}>${k} ${esc(n)}</label>`).join('')}</div>`]);
+   case 'out':case 'radsum':{const def=e.kind==='radsum'?['O16','O17']:[e.cls==='el-gx-floor'?'O05':e.cls==='el-gx-pump'?'O07':e.cls==='el-gx-heat'?'O03':e.cls==='el-gx-dhw'?'O26':e.cls==='el-gx-fire'?'O25':LIGHTS.includes(e.cls)?'O11':'O16'].filter(o=>S.O[o]!==undefined);
+     st.outs=def;f.push(['Išėjimas (-ai)',`<div class="chk">${Object.entries(vis(S.O)).map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${def.includes(k)?' checked':''}>${k} ${n?esc(n):'—'}</label>`).join('')}</div>`]);
      f.push(['','<small style="color:#64748b">Vienas išėjimas – paprastas elementas. Keli – švies, kai įjungtas bent vienas.</small>']);break}
    case 'loop':{if(!S.loops.length){f.push(['','<small>Šis valdiklis neturi kontūrų.</small>']);break}const L=S.loops[S.loops.length>4?4:0];st.N=L.n;st.T=L.T||firstT();st.O=L.O||Object.keys(S.O)[0];st.name=L.name;st.pic=L.pic||'flr';
      f.push(['Kontūras',`<select data-k="N">${S.loops.map(l=>`<option value="${l.n}"${l.n===L.n?' selected':''}>${l.n}. ${esc(l.name)}</option>`).join('')}</select>`]);
