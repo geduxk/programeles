@@ -17,4 +17,5 @@ Kiekviena programėlė viršuje rodo savo versiją (pvz., `v1.2 · 12-03`). Po k
 - balticum-kanalai v1.2 (2026-12-03): rodoma versija.
 - balticum-kanalai v1.1 (2026-12-03): pritaikyta telefonui.
 - balticum-kanalai v1.0 (2026-12-03): pirmoji versija.
+- gx-sablonai v1.1 (2026-12-05): energijos skaičiavimai (boileris, ŠS ir katilo galia, COP), orai su GPS, kortelė su reikšme, kitų valdiklių įkėlimas.
 - gx-sablonai v1.0 (2026-12-05): pirmoji versija (gx valdiklis, tema „Modernus (gx)“).

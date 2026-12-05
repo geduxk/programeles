@@ -51,6 +51,8 @@ input[type=checkbox]{width:auto;accent-color:#0369a1}
 .steps{margin:12px 0 0;padding-left:20px;color:#334155;font-size:13.5px}
 .steps li{margin:3px 0}
 footer{color:var(--mute);font-size:12.5px;margin-top:18px}
+dialog{border:0;border-radius:14px;padding:18px 20px;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 50px rgba(15,23,42,.3)}
+dialog::backdrop{background:rgba(15,23,42,.4)}
 </style>
 </head>
 <body>
@@ -73,8 +75,22 @@ footer{color:var(--mute);font-size:12.5px;margin-top:18px}
 </div>
 <footer>Išvaizda imama tiesiai iš temos „Modernus (gx)“ serveryje (jonis.term.lt/files/elements/gx/elements.css), todėl peržiūra atitinka tai, ką matysite schemoje. Reikšmės peržiūroje – pavyzdinės.</footer>
 </main>
+<dialog id="imp">
+  <h2 style="margin:0 0 6px;font-size:18px">Pridėti valdiklį</h2>
+  <ol style="margin:0 0 10px;padding-left:20px;font-size:14px">
+    <li>Nutempkite šią nuorodą į naršyklės žymių juostą: <a id="bm" class="cp" style="display:inline-block">📋 Nuskaityti valdiklį</a></li>
+    <li>Prisijunkite prie kliento valdiklio ir atidarykite <b>Schemų konstruktorių</b>.</li>
+    <li>Paspauskite žymę „Nuskaityti valdiklį“ – daviklių, išėjimų ir kontūrų sąrašas nukopijuojamas.</li>
+    <li>Grįžkite čia ir įklijuokite (Ctrl+V):</li>
+  </ol>
+  <textarea id="paste" rows="5" style="width:100%;font:12px ui-monospace,Consolas,monospace;border:1px solid #cbd5e1;border-radius:8px;padding:8px"></textarea>
+  <div id="impMsg" style="color:#b91c1c;font-size:13px;min-height:18px"></div>
+  <details style="font-size:13px;color:#64748b;margin:4px 0 10px"><summary>Jei žymės naudoti negalite</summary>Konstruktoriuje paspauskite F12 → Console, įklijuokite šį kodą ir Enter:<pre id="grab" style="white-space:pre-wrap;word-break:break-all;max-height:120px;overflow:auto;background:#f1f5f9;border-radius:6px;padding:6px;font-size:11px"></pre></details>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="cp" style="background:#e2e8f0;color:#334155" onclick="document.getElementById('imp').close()">Atšaukti</button><button class="cp" onclick="doImport()">Įkelti</button></div>
+  <p style="font-size:12.5px;color:#64748b;margin:10px 0 0">Duomenys saugomi tik šioje naršyklėje. Kontūrų daviklius, išėjimus ir pavadinimus nustatykite vieną kartą elemento „Kontūras“ laukuose – jie įsimenami.</p>
+</dialog>
 <script>
-const VERSION='v1.0 · 12-05';
+const VERSION='v1.1 · 12-05';
 document.getElementById('ver').textContent=VERSION;
 
 /* ---------- valdiklių duomenys ---------- */
@@ -82,8 +98,12 @@ const SITES={
  gx:{name:'gx.term.lt',ctrlId:1,
   T:{T01:'Daikin Outdoor R32 Out',T02:'Daikin Outdoor R32 In',T03:'Daikin Indoor R32 In',T04:'Daikin Indoor R32 Out',T05:'Daikin Out',T06:'Daikin In',T07:'Ežio viršus',T08:'Ežio apačia',T09:'Malkinis Out',T10:'Malkinis In',T11:'PID Out',T12:'PID In',T13:'Boilerio In',T14:'Boilerio Out',T15:'Boilerio viršus',T16:'Boilerio vidurys',T17:'Boilerio apačia',T18:'Saulė In',T19:'Saulė Out',T20:'Saulė',T21:'Laukas',T22:'Mamos kambarys',T23:'Koridorius',T24:'Vonia',T25:'Tamburo grindys',T26:'Mano kambarys',T27:'Svetainė',T28:'Virtuvė'},
   O:{O01:'PID grindų',O02:'PID grindų',O03:'Daikin start',O05:'Grindų siurblys',O07:'Katilo siurblys',O10:'Boilerio siurblys',O11:'Kiemo apšvietimas',O16:'Svetainė',O17:'Virtuvė',O18:'Koridorius',O20:'Mano kambarys',O21:'Mamos kambarys',O22:'Vonia',O23:'Boileris virtualus',O24:'2ND virtualus',O25:'Malkinis dega',O26:'Daikin boilerio telemetrija'},
+  X:{D10:'Daikin boilerio telemetrija',Hup:'Heater Up',H_PV1_P:'Saulės PV1 galia',H_PV2_P:'Saulės PV2 galia',H_IN_P:'Inverterio įėjimo galia',H_P_act:'Aktyvi galia',H_P_daily:'Dienos gamyba',H_P_accum:'Sukaupta gamyba',H_M_Ptot:'Skaitiklio galia',H_M_Pexp:'Skaitiklio eksportas',H_Effic:'Inverterio efektyvumas',H_Temp:'Inverterio temperatūra'},
   loops:[{n:1,name:'Koridorius',T:'T23',O:'O18',pic:'flr'},{n:2,name:'Mamos',T:'T22',O:'O21',pic:'flr'},{n:3,name:'Vonia',T:'T24',O:'O22',pic:'flr'},{n:4,name:'Mano',T:'T26',O:'O20',pic:'flr'},{n:5,name:'Svetainė',T:'T27',O:'O16',pic:'rad'},{n:6,name:'Virtuvė',T:'T28',O:'O17',pic:'rad'}]}
 };
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+Object.assign(SITES,LS('gxgen_sites')||{});
 const LOOP_PROC='1.JTHERM.loopCombinedChange';
 const LOOP_PROC_NAME='Gx: Kontūro valdymas (režimas, temperatūros, kalendorius)';
 
@@ -103,13 +123,31 @@ const EL=[
  {id:'bar',name:'Stulpelis',cls:'el-gx-bar',kind:'gauge'},
  {grp:'Informacija'},
  {id:'weather',name:'Orai',cls:'el-gx-weather',kind:'weather'},
- {id:'boiler',name:'Boilerio kW / %',cls:'el-gx-boiler',kind:'boiler'},
+ {id:'energy',name:'Energija ir skaičiavimai',cls:'el-gx-boiler',kind:'energy'},
  {id:'radsum',name:'Radiatorius (keli kontūrai)',cls:'el-gx-radsum',kind:'radsum'},
  {id:'h',name:'Antraštė',cls:'el-gx-h',kind:'txt'},
  {id:'title',name:'Pavadinimas',cls:'el-gx-title',kind:'txt'},
- {id:'card',name:'Kortelė',cls:'el-gx-card',kind:'txt'},
- {id:'chip',name:'Užrašas',cls:'el-gx-chip',kind:'txt'},
+ {id:'card',name:'Kortelė su reikšme',cls:'el-gx-card',kind:'val',looks:[['el-gx-card','Kortelė'],['el-gx-chip','Mažas užrašas'],['el-gx-title','Didelis']]},
 ];
+
+/* ---------- valdiklio duomenų įkėlimas ---------- */
+function siteKey(){return Object.keys(SITES).find(k=>SITES[k]===S)}
+function saveSite(){const all=LS('gxgen_sites')||{};all[siteKey()]=S;LSset('gxgen_sites',all)}
+function grabFn(){var s=document.getElementById('e-ctrl_param');if(!s){alert('Atidarykite Schemų konstruktorių šiame valdiklyje ir bandykite dar kartą.');return}
+ var q=function(v){return '"'+String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"'};
+ var T=[],O=[],X=[],F={},c=1,pn='',p=document.getElementById('e-procedure');
+ if(p){for(var i=0;i<p.options.length;i++){var m=p.options[i].value.match(/^(\d+)\.JTHERM\.loopCombinedChange/);if(m){c=m[1];pn=p.options[i].text}}}
+ for(var i=0;i<s.options.length;i++){var o=s.options[i],v=o.value;if(!v)continue;var t=o.text.replace(v,'').trim(),nm=!/^\[.*\]$/.test(t),e=q(v)+':'+q(nm?t:'');
+  if(/^T\d+$/.test(v)){if(nm)T.push(e)}else if(/^O\d+$/.test(v)){if(nm)O.push(e)}else{X.push(e);var f=v.match(/^Fl(\d+)_/);if(f)F[f[1]]=1}}
+ var L=[];for(var n in F)L.push('{"n":'+n+',"name":"Kontūras '+n+'","T":"","O":"","pic":"flr"}');
+ var j='{"name":'+q(location.host)+',"ctrlId":'+c+',"procName":'+q(pn)+',"T":{'+T.join(',')+'},"O":{'+O.join(',')+'},"X":{'+X.join(',')+'},"loops":['+L.join(',')+']}';
+ var a=document.createElement('textarea');a.value=j;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();
+ alert('Nukopijuota: '+T.length+' daviklių, '+O.length+' išėjimų, '+L.length+' kontūrų. Grįžkite į generatorių ir įklijuokite.')}
+const GRAB='('+grabFn.toString()+')()';
+function openImport(){const d=$('imp');$('bm').href='javascript:'+encodeURIComponent(GRAB);$('grab').textContent=GRAB;$('paste').value='';$('impMsg').textContent='';d.showModal()}
+function doImport(){try{const o=JSON.parse($('paste').value.trim());if(!o.T||!o.O)throw 0;const k=String(o.name||'valdiklis').replace(/[^a-z0-9.-]/gi,'_');
+  const old=SITES[k];if(old&&old.loops)o.loops=o.loops.map(l=>old.loops.find(x=>x.n==l.n)||l);if(old&&old.gps)o.gps=old.gps;
+  SITES[k]=o;S=o;saveSite();LSset('gxgen_site',k);siteList(k);$('imp').close();select(cur.id)}catch(e){$('impMsg').textContent='Nepavyko perskaityti. Įklijuokite visą nukopijuotą tekstą.'}}
 
 /* ---------- būsena ---------- */
 let S=SITES.gx, cur=EL[1], st={};
@@ -117,9 +155,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const opts=(obj,v)=>Object.entries(obj).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${k} ${esc(n)}</option>`).join('');
 const firstT=pref=>pref&&S.T[pref]?pref:Object.keys(S.T)[0];
+const ALL=()=>Object.assign({},S.T,S.O,S.X||{});
 
-$('site').innerHTML=Object.entries(SITES).map(([k,s])=>`<option value="${k}">${s.name}</option>`).join('');
-$('site').onchange=e=>{S=SITES[e.target.value];select(cur.id)};
+function siteList(sel){$('site').innerHTML=Object.entries(SITES).map(([k,s])=>`<option value="${k}"${k===sel?' selected':''}>${esc(s.name)}</option>`).join('')+'<option value="+">+ Pridėti valdiklį…</option>'}
+siteList('gx');
+$('site').onchange=e=>{if(e.target.value==='+'){openImport();siteList(Object.keys(SITES).find(k=>SITES[k]===S));return}S=SITES[e.target.value];LSset('gxgen_site',e.target.value);select(cur.id)};
+const last=LS('gxgen_site');if(last&&SITES[last]){S=SITES[last];siteList(last)}
 
 /* ---------- peržiūros imitacija ---------- */
 const SAMPLE={T21:-3.2,T09:62,T15:51.3,T05:37.7,T06:34.8,T01:50.4};
@@ -149,7 +190,7 @@ function build(){
      else{r.type='text';r.tpl=`<i class=qM[min(1,${os.map(bit).join('+')})]></i>`;}
      break}
    case 'loop':{const L=S.loops.find(l=>l.n==st.N);const T=st.T,O=st.O,N=st.N,pic=st.pic;
-     r.type='button';r.proc=LOOP_PROC_NAME;r.args=`ctrlId = ${S.ctrlId}, loopNumber = ${N}`;
+     r.type='button';r.proc=S.procName||LOOP_PROC_NAME;r.args=`ctrlId = ${S.ctrlId}, loopNumber = ${N}`;
      r.tpl=`<span class=lc><b class=lr style=--p:M[min(100,max(3,round(({${T}}-{Fl${N}_Fz}+0.3)*100/0.6)))]><b class=lt>{${T}}°</b><small><i class=gb-{Fl${N}_GK}></i>{Fl${N}_Fz}°</small><b class=ch></b></b><span class=lx><b class=ln>${st.name}</b><b class=gk-{Fl${N}_GK}></b><i class=p-${pic}></i></span><i class=k-M[min(1,max(0,floor({${T}}-{Fl${N}_Fz}+0.3)+1))]></i><i class=qM[floor({${O}}/2)-2*floor({${O}}/4)]></i></span>`;
      break}
    case 'temp':{const T=st.T;
@@ -160,8 +201,21 @@ function build(){
    case 'delta':r.tpl=`M[format({${st.A}}-{${st.B}})]`;break;
    case 'flame':r.tpl=`<b class=kf style=--t:{${st.T}}></b>`;break;
    case 'gauge':r.type='color-gauge';r.param=st.T;break;
-   case 'weather':r.param=st.T;r.tpl=`<b class=kl>{time}</b><span class=o-M[{${st.T}}]></span>{val}°C`;break;
-   case 'boiler':r.tpl=`<b class=bt>${st.name}</b><b class=bk>M[format(({${st.T}}-28)*0.25*1.2)] kW/h</b><b class=bp>M[min(100,round(max(0,({${st.T}}-15)*100/45)))]%</b>`;break;
+   case 'weather':{r.param=st.T;const q=`lat=${encodeURIComponent(st.lat)}&lon=${encodeURIComponent(st.lon)}`,O='https://geduxk.github.io/oras/?';
+     const dt=st.wDate?`<iframe src="${O}date&${q}" scrolling=no style="margin-left:auto;border:0;width:150px;height:20px"></iframe>`:'';
+     const ic=st.wIcon?`<iframe src="${O}icon&${q}" scrolling=no style="float:left;border:0;width:72px;height:64px;margin:4px 6px 0 0"></iframe>`:'';
+     const inf=st.wInfo?`<iframe src="${O}info&${q}" scrolling=no style="display:block;border:0;width:100%;height:48px;margin-top:4px"></iframe>`:'';
+     r.tpl=`<b class=kl>{time}${dt}</b>${ic}<span class=o-M[{${st.T}}]></span>{val}°C${inf}`;break}
+   case 'energy':{const L=[`<b class=bt>${st.title}</b>`],n=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+     const kw=(a,b,f)=>`max(0,{${a}}-{${b}})*${n(f)}*0.0697`;
+     if(st.boilE)L.push(`<b class=bk>M[format(({${st.bT}}-${n(st.bTc)})*${n(st.bV)}*0.001163)] kWh</b>`);
+     if(st.boilP)L.push(`<b class=bp>M[min(100,round(max(0,({${st.bT}}-${n(st.bMin)})*100/${Math.max(1,n(st.bMax)-n(st.bMin))})))]%</b>`);
+     if(st.hp)L.push(`<b class=bk>${st.hpL} M[format(${kw(st.hpS,st.hpR,st.hpF)})] kW</b>`);
+     if(st.kat)L.push(`<b class=bk>${st.kL} M[format(${kw(st.kS,st.kR,st.kF)})] kW</b>`);
+     if(st.cop){const E=st.copP?`max(0.1,{${st.copP}})`:Math.max(0.1,n(st.copC));L.push(`<b class=bk>COP M[format(${kw(st.hpS,st.hpR,st.hpF)}/${E})]</b>`)}
+     if(st.ex)L.push(`<b class=bk>${st.exL} {${st.exP}} ${st.exU}</b>`);
+     r.tpl=L.join('');break}
+   case 'val':r.tpl=`${st.label?st.label+' ':''}${st.P?`{${st.P}}`:''}${st.unit}`;break;
    case 'radsum':{const os=st.outs||[];r.tpl=`<i class=qM[min(1,${(os.length?os:['O16']).map(bit).join('+')})]></i>`;break}
    case 'txt':r.tpl=st.text;break;
   }
@@ -176,6 +230,7 @@ function update(){
   $('out').querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const v=rows[b.dataset.i][1];try{await navigator.clipboard.writeText(v)}catch(x){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Nukopijuota';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopijuoti';b.classList.remove('ok')},1400)});
   const steps=['Konstruktoriuje pasirinkite „Elementų tema: Modernus (gx)“ ir nutempkite elementą (arba paimkite bet kurį ir pakeiskite laukus).','Elemento lange užpildykite laukus kaip parodyta: „Tipas“, „Parametras“, „Šablonas“, „CSS klasė“.'];
   if(r.proc)steps.push('Lauke „Kontrolerio procedūra“ pasirinkite „'+r.proc+'“ ir įrašykite argumentus: '+r.args+'.');
+  if(cur.kind==='out'&&(st.outs||[]).length<=1)steps.splice(0,2,'Šiam elementui šablono nereikia: konstruktoriuje nutempkite jį iš skilties „'+r.type+'“ (tema „Modernus (gx)“) ir lauke „Parametras“ pasirinkite '+(r.param||'išėjimą')+'.');
   if(cur.kind==='out'&&(st.outs||[]).length>1)steps.push('Pasirinkote kelis išėjimus, todėl tipas „text“ ir šablonas su formule: elementas švies, kai įjungtas bent vienas.');
   steps.push('Išsaugokite.');
   $('steps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');
@@ -192,13 +247,27 @@ function fieldsFor(e){
    case 'out':case 'radsum':{const def=e.kind==='radsum'?['O16','O17']:[e.cls==='el-gx-floor'?'O05':e.cls==='el-gx-pump'?'O07':e.cls==='el-gx-heat'?'O03':e.cls==='el-gx-dhw'?'O26':e.cls==='el-gx-fire'?'O25':LIGHTS.includes(e.cls)?'O11':'O16'].filter(o=>S.O[o]);
      st.outs=def;f.push(['Išėjimas (-ai)',`<div class="chk">${Object.entries(S.O).map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${def.includes(k)?' checked':''}>${k} ${esc(n)}</label>`).join('')}</div>`]);
      f.push(['','<small style="color:#64748b">Vienas išėjimas – paprastas elementas. Keli – švies, kai įjungtas bent vienas.</small>']);break}
-   case 'loop':{const L=S.loops[S.loops.length>4?4:0];st.N=L.n;st.T=L.T;st.O=L.O;st.name=L.name;st.pic=L.pic;
+   case 'loop':{if(!S.loops.length){f.push(['','<small>Šis valdiklis neturi kontūrų.</small>']);break}const L=S.loops[S.loops.length>4?4:0];st.N=L.n;st.T=L.T||firstT();st.O=L.O||Object.keys(S.O)[0];st.name=L.name;st.pic=L.pic||'flr';
      f.push(['Kontūras',`<select data-k="N">${S.loops.map(l=>`<option value="${l.n}"${l.n===L.n?' selected':''}>${l.n}. ${esc(l.name)}</option>`).join('')}</select>`]);
-     f.push(['Daviklis',sel('T',S.T,L.T)]);f.push(['Išėjimas',sel('O',S.O,L.O)]);f.push(['Pavadinimas',inp('name',L.name)]);
+     f.push(['Daviklis',sel('T',S.T,st.T)]);f.push(['Išėjimas',sel('O',S.O,st.O)]);f.push(['','<small style="color:#64748b">Pakeitimai įsimenami šiam kontūrui šioje naršyklėje.</small>']);f.push(['Pavadinimas',inp('name',L.name)]);
      f.push(['Paveikslėlis',`<select data-k="pic"><option value="flr"${L.pic==='flr'?' selected':''}>Grindys</option><option value="rad"${L.pic==='rad'?' selected':''}>Radiatorius</option><option value="none">Be paveikslėlio</option></select>`]);break}
-   case 'temp':case 'flame':case 'gauge':case 'weather':f.push(['Daviklis',sel('T',S.T,firstT({temp:'T27',flame:'T09',gauge:'T15',weather:'T21'}[e.kind]))]);break;
+   case 'temp':case 'flame':case 'gauge':f.push(['Daviklis',sel('T',S.T,firstT({temp:'T27',flame:'T09',gauge:'T15'}[e.kind]))]);break;
+   case 'weather':{f.push(['Lauko daviklis',sel('T',S.T,firstT('T21'))]);const g=S.gps||{lat:'55.508496',lon:'23.773687'};
+     f.push(['GPS (platuma, ilguma)',`<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px">${inp('lat',g.lat)}${inp('lon',g.lon)}<button type="button" class="cp" id="gpsBtn" style="margin:0">📍 Mano vieta</button></div>`]);
+     const ck=(k,l)=>{st[k]=true;return `<label><input type="checkbox" data-c="${k}" checked> ${l}</label>`};
+     f.push(['Rodyti',`<div class="chk" style="max-height:none">${ck('wDate','data')}${ck('wIcon','oro ikoną')}${ck('wInfo','aprašymą ir prognozę')}</div>`]);break}
    case 'delta':f.push(['Iš',sel('A',S.T,firstT('T05'))]);f.push(['Atimti',sel('B',S.T,firstT('T06'))]);break;
-   case 'boiler':f.push(['Daviklis',sel('T',S.T,firstT('T15'))]);f.push(['Užrašas',inp('name','Boileris')]);break;
+   case 'energy':{const ck=(k,label,on)=>{st[k]=on;return `<label style="font-weight:600"><input type="checkbox" data-c="${k}"${on?' checked':''}> ${label}</label>`};
+     const all=ALL(),pT=k=>S.T[k]?k:Object.keys(S.T)[0];
+     f.push(['Antraštė',inp('title','Energija')]);
+     f.push([ck('boilE','Boilerio energija, kWh',true),`<div style="display:grid;grid-template-columns:1fr 90px 90px;gap:6px">${sel('bT',S.T,pT('T15'))}${inp('bV','200')}${inp('bTc','10')}</div><small style="color:#64748b">daviklis · tūris, l · šalto vandens t°</small>`]);
+     f.push([ck('boilP','Boilerio užpildymas, %',true),`<div style="display:grid;grid-template-columns:90px 90px;gap:6px">${inp('bMin','15')}${inp('bMax','60')}</div><small style="color:#64748b">0 % ties · 100 % ties (°C), daviklis tas pats</small>`]);
+     f.push([ck('hp','Šilumos siurblio galia, kW',false),`<div style="display:grid;grid-template-columns:1fr 1fr 80px 90px;gap:6px">${sel('hpS',S.T,pT('T05'))}${sel('hpR',S.T,pT('T06'))}${inp('hpF','20')}${inp('hpL','ŠS')}</div><small style="color:#64748b">paduodamas · grįžtamas · srautas, l/min · užrašas</small>`]);
+     f.push([ck('kat','Katilo galia, kW',false),`<div style="display:grid;grid-template-columns:1fr 1fr 80px 90px;gap:6px">${sel('kS',S.T,pT('T09'))}${sel('kR',S.T,pT('T10'))}${inp('kF','15')}${inp('kL','Katilas')}</div><small style="color:#64748b">paduodamas · grįžtamas · srautas, l/min · užrašas</small>`]);
+     st.copP='';f.push([ck('cop','COP (šilumos siurblys)',false),`<div style="display:grid;grid-template-columns:1fr 90px;gap:6px"><select data-k="copP"><option value="">– pastovi galia →</option>${opts(all,'')}</select>${inp('copC','1.5')}</div><small style="color:#64748b">elektros galia kW: parametras arba pastovus skaičius; šiluma imama iš ŠS eilutės</small>`]);
+     f.push([ck('ex','Papildoma reikšmė',false),`<div style="display:grid;grid-template-columns:1fr 1fr 70px;gap:6px">${inp('exL','Saulė')}${sel('exP',all,S.X&&S.X.H_PV1_P?'H_PV1_P':Object.keys(all)[0])}${inp('exU','W')}</div><small style="color:#64748b">užrašas · bet kuris parametras · vienetai</small>`]);
+     f.push(['','<small style="color:#64748b">Galia: srautas (l/min) × Δt × 0.0697 = kW. Boilerio energija: tūris × (t − šalto) × 0.001163 = kWh.</small>']);break}
+   case 'val':{f.push(['Užrašas',inp('label','Laukas')]);f.push(['Parametras',`<select data-k="P"><option value="">– be reikšmės –</option>${opts(ALL(),firstT('T21'))}</select>`]);st.P=firstT('T21');f.push(['Vienetai',inp('unit','°')]);break}
    case 'txt':f.push(['Tekstas',inp('text',{h:'Šildymo kontūrai',title:'Katilinė',card:'Malkinis {T09}°',chip:'Laukas {T21}°'}[e.id])]);f.push(['','<small style="color:#64748b">Galima įterpti reikšmes, pvz. {T09} arba M[format({T05}-{T06})].</small>']);break;
   }
   return f;
@@ -207,12 +276,16 @@ function select(id){
   cur=EL.find(x=>x.id===id);
   document.querySelectorAll('.items button').forEach(b=>b.classList.toggle('sel',b.dataset.id===id));
   $('title').textContent=cur.name;
-  $('hint').textContent={out:'Paprastas elementas pagal išėjimą (pvz. siurblys, radiatorius). Pažymėkite kelis išėjimus, jei turi šviesti pagal bet kurį iš jų.',loop:'Kontūro valdymas: paspaudus atsidaro režimo, temperatūrų ir kalendoriaus langas. Pasirinkus kontūrą, daviklis, išėjimas ir pavadinimas užsipildo patys.',temp:'Temperatūros daviklis. Spalva: iki 16° mėlyna, 16–29.9° žalia, 30–44.9° oranžinė, nuo 45° raudona.',delta:'Dviejų daviklių skirtumas, pvz. paduodamas – grįžtamas.',flame:'Ugnelė, kuri auga ir ryškėja kylant temperatūrai.',gauge:'Vertikalus stulpelis pagal reikšmę.',weather:'Laikrodis ir lauko temperatūra.',boiler:'Boilerio sukaupta energija ir užpildymas procentais.',radsum:'Vienas radiatorius principinėje schemoje, šviečia, kai šildo bent vienas pažymėtas kontūras.',txt:'Tekstinis elementas.'}[cur.kind]||'';
+  $('hint').textContent={out:'Paprastas elementas pagal išėjimą (pvz. siurblys, radiatorius). Pažymėkite kelis išėjimus, jei turi šviesti pagal bet kurį iš jų.',loop:'Kontūro valdymas: paspaudus atsidaro režimo, temperatūrų ir kalendoriaus langas. Pasirinkus kontūrą, daviklis, išėjimas ir pavadinimas užsipildo patys.',temp:'Temperatūros daviklis. Spalva: iki 16° mėlyna, 16–29.9° žalia, 30–44.9° oranžinė, nuo 45° raudona.',delta:'Dviejų daviklių skirtumas, pvz. paduodamas – grįžtamas.',flame:'Ugnelė, kuri auga ir ryškėja kylant temperatūrai.',gauge:'Vertikalus stulpelis pagal reikšmę.',weather:'Laikrodis ir lauko temperatūra.',energy:'Pasirinkite, ką skaičiuoti: boilerio energiją ir užpildymą, šilumos siurblio ar katilo galią, COP, bet kurią kitą reikšmę.',val:'Kortelė ar užrašas su bet kuria valdiklio reikšme.',radsum:'Vienas radiatorius principinėje schemoje, šviečia, kai šildo bent vienas pažymėtas kontūras.',txt:'Tekstinis elementas.',weather:'Laikrodis, lauko temperatūra ir orai pagal jūsų GPS koordinates (iš geduxk.github.io/oras).'}[cur.kind]||'';
   const f=fieldsFor(cur);
   $('fields').innerHTML=f.map(([l,h])=>`<label>${l}</label><div>${h}</div>`).join('');
   $('fields').querySelectorAll('[data-k]').forEach(x=>x.addEventListener('input',()=>{st[x.dataset.k]=x.value;
-     if(x.dataset.k==='N'){const L=S.loops.find(l=>l.n==x.value);Object.assign(st,{T:L.T,O:L.O,name:L.name,pic:L.pic});['T','O','name','pic'].forEach(k=>{const q=$('fields').querySelector(`[data-k="${k}"]`);if(q)q.value=st[k]})}
+     if(x.dataset.k==='N'){const L=S.loops.find(l=>l.n==x.value);Object.assign(st,{T:L.T||firstT(),O:L.O||Object.keys(S.O)[0],name:L.name,pic:L.pic||'flr'});['T','O','name','pic'].forEach(k=>{const q=$('fields').querySelector(`[data-k="${k}"]`);if(q)q.value=st[k]})}
+     else if(cur.kind==='loop'&&['T','O','name','pic'].includes(x.dataset.k)){const L=S.loops.find(l=>l.n==st.N);if(L){L[x.dataset.k==='name'?'name':x.dataset.k]=st[x.dataset.k];saveSite()}}
+     if(cur.kind==='weather'&&(x.dataset.k==='lat'||x.dataset.k==='lon')){S.gps={lat:st.lat,lon:st.lon};saveSite()}
      update()}));
+  $('fields').querySelectorAll('[data-c]').forEach(x=>x.onchange=()=>{st[x.dataset.c]=x.checked;update()});
+  const gb=$('gpsBtn');if(gb)gb.onclick=()=>{if(!navigator.geolocation){alert('Naršyklė nesuteikia vietos');return}gb.textContent='…';navigator.geolocation.getCurrentPosition(p=>{st.lat=p.coords.latitude.toFixed(5);st.lon=p.coords.longitude.toFixed(5);$('fields').querySelector('[data-k="lat"]').value=st.lat;$('fields').querySelector('[data-k="lon"]').value=st.lon;S.gps={lat:st.lat,lon:st.lon};saveSite();gb.textContent='📍 Mano vieta';update()},()=>{gb.textContent='📍 Mano vieta';alert('Vietos gauti nepavyko')})};
   $('fields').querySelectorAll('[data-o]').forEach(x=>x.onchange=()=>{st.outs=[...$('fields').querySelectorAll('[data-o]:checked')].map(c=>c.dataset.o);update()});
   $('fields').querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{st.look=b.dataset.look;$('fields').querySelectorAll('[data-look]').forEach(x=>x.classList.toggle('sel',x===b));update()});
   update();
@@ -228,7 +301,8 @@ function icon(e){
    flame:`<div class="sc-el el-gx-flame"><div><span><b class=kf style="--t:60"></b></span></div></div>`,
    gauge:`<div class="sc-el el-gx-bar" style="height:70px"><div class="gauge-bg"></div><div class="gauge-bar" style="height:55%;background-color:#009900"></div></div>`,
    weather:`<div class="sc-el el-gx-weather" style="width:150px;font-size:30px"><div><span>20.8°C</span></div></div>`,
-   boiler:`<div class="sc-el el-gx-boiler"><div><span><b class=bt>Boileris</b><b class=bk>5.8 kW/h</b></span></div></div>`,
+   energy:`<div class="sc-el el-gx-boiler"><div><span><b class=bt>Energija</b><b class=bk>5.8 kWh</b><b class=bp>72%</b></span></div></div>`,
+   val:`<div class="sc-el el-gx-card"><div><span>Laukas -3.2°</span></div></div>`,
    radsum:`<div class="sc-el el-gx-radsum"><div><span><i class=q1></i></span></div></div>`,
    txt:`<div class="sc-el ${c}"><div><span>${{h:'ANTRAŠTĖ',title:'Katilinė',card:'Kortelė',chip:'Užrašas'}[e.id]}</span></div></div>`}[e.kind];
   return prev||'';
