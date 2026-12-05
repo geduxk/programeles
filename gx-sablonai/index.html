@@ -90,7 +90,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   <p style="font-size:12.5px;color:#64748b;margin:10px 0 0">Duomenys saugomi tik šioje naršyklėje. Kontūrų daviklius, išėjimus ir pavadinimus nustatykite vieną kartą elemento „Kontūras“ laukuose – jie įsimenami.</p>
 </dialog>
 <script>
-const VERSION='v1.2 · 12-05';
+const VERSION='v1.3 · 12-05';
 document.getElementById('ver').textContent=VERSION;
 
 /* ---------- valdiklių duomenys ---------- */
@@ -147,7 +147,11 @@ function grabFn(){var s=document.getElementById('e-ctrl_param');if(!s){alert('At
 const GRAB='('+grabFn.toString()+')()';
 function openImport(){const d=$('imp');$('bm').href='javascript:'+encodeURIComponent(GRAB);$('grab').textContent=GRAB;$('paste').value='';$('impMsg').textContent='';d.showModal()}
 function doImport(){try{const o=JSON.parse($('paste').value.trim());if(!o.T||!o.O)throw 0;const k=String(o.name||'valdiklis').replace(/[^a-z0-9.-]/gi,'_');
-  const old=SITES[k];if(old&&old.loops)o.loops=o.loops.map(l=>old.loops.find(x=>x.n==l.n)||l);if(old&&old.gps)o.gps=old.gps;
+  const old=SITES[k],G=SITES.gx;
+  o.loops=o.loops.map(l=>{const p=old&&old.loops&&old.loops.find(x=>x.n==l.n);if(p&&(p.T||p.O))return p;
+    const g=G&&G.loops.find(x=>x.n==l.n);  /* kopija nuo gx: jei tas pats daviklis ir išėjimas vadinasi taip pat, perimam gx kontūrą */
+    if(g&&o.T[g.T]&&o.T[g.T]===G.T[g.T]&&o.O[g.O]!==undefined&&o.O[g.O]===G.O[g.O])return Object.assign({},g);
+    return l});if(old&&old.gps)o.gps=old.gps;
   SITES[k]=o;S=o;saveSite();LSset('gxgen_site',k);siteList(k);$('imp').close();select(cur.id)}catch(e){$('impMsg').textContent='Nepavyko perskaityti. Įklijuokite visą nukopijuotą tekstą.'}}
 
 /* ---------- būsena ---------- */
