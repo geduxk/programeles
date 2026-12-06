@@ -7,6 +7,7 @@ Telefonui pritaikytos programėlės (PWA), kurias talpina GitHub Pages.
 | `balticum-kanalai/` | Balticum TV kanalai | https://geduxk.github.io/programeles/balticum-kanalai/ |
 | `skaiciuokle/` | Sąskaitos skaičiuoklė | https://geduxk.github.io/programeles/skaiciuokle/ |
 | `gx-sablonai/` | Schemų elementų generatorius | https://geduxk.github.io/programeles/gx-sablonai/ |
+| `gx-tema/` | gx temos failas Jonui (`elements.css`) | https://raw.githubusercontent.com/geduxk/programeles/main/gx-tema/elements.css |
 
 Pagrindinis puslapis (`index.html`) yra visų programėlių sąrašas. Kiekviena nauja programėlė dedama į atskirą aplanką ir įrašoma į šį sąrašą.
 

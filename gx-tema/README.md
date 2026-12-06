@@ -1,0 +1,33 @@
+# gx tema („Modernus (gx)“)
+
+Visada naujausias temos failas: **[elements.css](elements.css)**
+
+Tiesioginė nuoroda failui parsisiųsti (Jonui):
+https://raw.githubusercontent.com/geduxk/programeles/main/gx-tema/elements.css
+
+Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eilutė `/* @tema: Modernus (gx) */` – pagal ją konstruktorius rodo temos pavadinimą.
+
+## Kaip naudojame
+
+1. Naują elementą pirma išbandome vieno kliento schemos CSS (laikinai).
+2. Kai pasakau „šitą darom elementu“ – jis perkeliamas į šį failą ir įrašomas žemiau į pakeitimų sąrašą.
+3. Jonas parsisiunčia failą iš nuorodos aukščiau ir įkelia į serverį. Įkėlus, laikinas CSS iš klientų schemų išimamas.
+
+## Pakeitimai
+
+### v3.2 (2026-12-06) – dar neįkelta serveryje
+- `el-gx-laddomat` – ladomatas (žalvarinis blokas su siurbliu).
+- `el-gx-valve2` – 2 eigų vožtuvas (output, valve-2way).
+- `el-gx-label` – įrenginio pavadinimas (maža plokštelė).
+- `el-gx-tank` – talpos lygis (color-gauge, permatomas ant talpos piešinio).
+- `el-gx-seg` – sujungtų mygtukų grupė (režimai, +5° 0° −3°); įjungtas mygtukas šablone `<b class=on>` nusidažo.
+- `el-gx-tile` – rodiklio plytelė su juostele (`<small>Pavadinimas</small><b>reikšmė</b><i class=t-..>`).
+- `el-gx-col` – stulpelio kortelė (eilutės: pavadinimas kairėje, reikšmė dešinėje).
+- `el-gx-note` – pranešimas: aktyvus geltonas mirksintis (`<span class=a>`), neaktyvus pilkas (`<span class=n>`), pagal `<i class=q1>`.
+- Kampų klasės grupėms (antra klasė): `el-gx-r-l`, `-r`, `-t`, `-b`, `-tl`, `-tr`, `-bl`, `-br`, `-0`.
+- Naudojama: liepu.term.lt, vitkir.term.lt (kol kas per schemos CSS).
+
+### v3.1 (2026-12-05) – įkelta serveryje
+- `@tpl` numatytieji šablonai (užpildomi tempiant elementą iš bibliotekos).
+- Temperatūrų spalvų skalė (mėlyna < 16°, žalia 16–29,9°, oranžinė 30–44,9°, raudona ≥ 45°).
+- Bibliotekos peržiūra konstruktoriuje (`#sc-repository`).
