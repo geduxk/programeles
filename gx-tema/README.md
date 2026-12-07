@@ -15,7 +15,7 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 
 ## Pakeitimai
 
-### v3.2 (2026-12-06) – dar neįkelta serveryje
+### v3.2 (2026-12-07) – dar neįkelta serveryje
 - `el-gx-laddomat` – ladomatas (žalvarinis blokas su siurbliu).
 - `el-gx-valve2` – 2 eigų vožtuvas (output, valve-2way).
 - `el-gx-label` – įrenginio pavadinimas (maža plokštelė).
@@ -25,6 +25,8 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 - `el-gx-col` – stulpelio kortelė (eilutės: pavadinimas kairėje, reikšmė dešinėje).
 - `el-gx-note` – pranešimas: aktyvus geltonas mirksintis (`<span class=a>`), neaktyvus pilkas (`<span class=n>`), pagal `<i class=q1>`.
 - Kampų klasės grupėms (antra klasė): `el-gx-r-l`, `-r`, `-t`, `-b`, `-tl`, `-tr`, `-bl`, `-br`, `-0`.
+- `el-gx-towel` – kopėtėlinis gyvatukas (output): pilkas, įjungus nusidažo oranžiškai su švytėjimu.
+- `el-gx-note` neaktyvus rodo `<span class=n>` tekstą (pilka plokštelė), aktyvus – `<span class=a>`.
 - Naudojama: liepu.term.lt, vitkir.term.lt (kol kas per schemos CSS).
 
 ### v3.1 (2026-12-05) – įkelta serveryje
