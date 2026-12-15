@@ -13,6 +13,11 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 2. Kai pasakau „šitą darom elementu“ – jis perkeliamas į šį failą ir įrašomas žemiau į pakeitimų sąrašą.
 3. Jonas parsisiunčia failą iš nuorodos aukščiau ir įkelia į serverį. Įkėlus, laikinas CSS iš klientų schemų išimamas.
 
+## Jono atsakymai (2026-12-15)
+
+- Temos CSS kraunamas **prieš** schemos `scheme_css`, todėl schema gali temą pataisyti. Taisyklės schemoje turi prasidėti `#sc-main .el-gx-…`, kitaip temos taisyklės stipresnės.
+- Prie `elements.css?v=` automatiškai pridedamas failo pakeitimo laikas, todėl įkėlus naują failą naršyklės jį pasiima iškart.
+
 ## Pakeitimai
 
 ### v3.3 (2026-12-15) – dar neįkelta serveryje
