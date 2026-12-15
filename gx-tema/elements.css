@@ -7,16 +7,16 @@ Modifikatoriai (lauke "class" prie pagrindines klases):
   el-gx-small  - 0.8 dydzio
   el-gx-big    - 1.25 dydzio
 Kai kuriems elementams reikia sablono (konturas, keli isejimai, davikliai, orai, boileris, ugnele) - zr. numatytus sablonus zemiau.
-Daviklio spalvos (sablone <span|i class=t-M[{Txx}]>): iki 16 melyna, 16-29.9 zalia, 30-44.9 oranzine, nuo 45 raudona.
+Daviklio spalvos (sablone <span|i class=t-M[min(99,{Txx})]>): iki 16 melyna, 16-29.9 zalia, 30-44.9 oranzine, nuo 45 raudona.
 Visi selektoriai prasideda :is(#sc-main,#sc-repository) .el-gx- ; jokio JS.
 Numatyti sablonai (eilutes zemiau): nutempus elementa i schema, sablonas irasomas automatiskai.
 Pakeiskite T00 / O00 savo davikliu ir isejimu, kontura Fl1 - savo kontuuro numeriu, pavadinima - savo.
 @tpl el-gx-loop: <span class=lc><b class=lr style=--p:M[min(100,max(3,round(({T00}-{Fl1_Fz}+0.3)*100/0.6)))]><b class=lt>{T00}°</b><small><i class=gb-{Fl1_GK}></i>{Fl1_Fz}°</small><b class=ch></b></b><span class=lx><b class=ln>Kontūras</b><b class=gk-{Fl1_GK}></b><i class=p-flr></i></span><i class=k-M[min(1,max(0,floor({T00}-{Fl1_Fz}+0.3)+1))]></i><i class=qM[floor({O00}/2)-2*floor({O00}/4)]></i></span>
 @tpl el-gx-loop-chip: <span class=lc><b class=lr style=--p:M[min(100,max(3,round(({T00}-{Fl1_Fz}+0.3)*100/0.6)))]><b class=lt>{T00}°</b><small><i class=gb-{Fl1_GK}></i>{Fl1_Fz}°</small><b class=ch></b></b><span class=lx><b class=ln>Kontūras</b><b class=gk-{Fl1_GK}></b><i class=p-none></i></span><i class=k-M[min(1,max(0,floor({T00}-{Fl1_Fz}+0.3)+1))]></i><i class=qM[floor({O00}/2)-2*floor({O00}/4)]></i></span>
 @tpl el-gx-loop-pill: <span class=lc><b class=lr style=--p:M[min(100,max(3,round(({T00}-{Fl1_Fz}+0.3)*100/0.6)))]><b class=lt>{T00}°</b><small><i class=gb-{Fl1_GK}></i>{Fl1_Fz}°</small><b class=ch></b></b><span class=lx><b class=ln>Kontūras</b><b class=gk-{Fl1_GK}></b><i class=p-none></i></span><i class=k-M[min(1,max(0,floor({T00}-{Fl1_Fz}+0.3)+1))]></i><i class=qM[floor({O00}/2)-2*floor({O00}/4)]></i></span>
-@tpl el-gx-temp: <span class=t-M[{T00}]></span>{T00}°
-@tpl el-gx-temp-mini: <small>T00</small>{T00}°<i class=t-M[{T00}]></i>
-@tpl el-gx-temp-bar: <small>T00</small>{val}°<i class=t-M[{T00}]></i>
+@tpl el-gx-temp: <span class=t-M[min(99,{T00})]></span>{T00}°
+@tpl el-gx-temp-mini: <small>T00</small>{T00}°<i class=t-M[min(99,{T00})]></i>
+@tpl el-gx-temp-bar: <small>T00</small>{val}°<i class=t-M[min(99,{T00})]></i>
 @tpl el-gx-delta: M[format({T00}-{T00})]
 @tpl el-gx-flame: <b class=kf style=--t:{T00}></b>
 @tpl el-gx-weather: <b class=kl>{time}</b><span class=o-M[{T00}]></span>{T00}°C
@@ -30,8 +30,8 @@ Pakeiskite T00 / O00 savo davikliu ir isejimu, kontura Fl1 - savo kontuuro numer
 @tpl el-gx-seg: Mygtukas
 @tpl el-gx-status: <small>Židinys</small><i class=coo-{Coo}></i>
 @tpl el-gx-zone: <i style=--d:M[{T00}-{Fl1_Fz}]></i>
-@tpl el-gx-col: <span class="r big"><small>Pavadinimas</small><b>{T00}°</b><i class=t-M[{T00}]></i></span><span class=r><small>Eilutė</small><b>{T00}°</b></span>
-@tpl el-gx-tile: <small>Pavadinimas</small><b>{T00}°</b><i class=t-M[{T00}] style=width:M[min(100,{T00})]%></i>
+@tpl el-gx-col: <span class="r big"><small>Pavadinimas</small><b>{T00}°</b><i class=t-M[min(99,{T00})]></i></span><span class=r><small>Eilutė</small><b>{T00}°</b></span>
+@tpl el-gx-tile: <small>Pavadinimas</small><b>{T00}°</b><i class=t-M[min(99,{T00})] style=width:M[min(100,{T00})]%></i>
 @tpl el-gx-note: <i class=qM[floor({O00}/2)-2*floor({O00}/4)]></i><span class=a>Įjungta</span><span class=n>Išjungta</span>
 */
 

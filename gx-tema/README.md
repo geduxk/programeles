@@ -17,10 +17,17 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 
 - Temos CSS kraunamas **prieš** schemos `scheme_css`, todėl schema gali temą pataisyti. Taisyklės schemoje turi prasidėti `#sc-main .el-gx-…`, kitaip temos taisyklės stipresnės.
 - Prie `elements.css?v=` automatiškai pridedamas failo pakeitimo laikas, todėl įkėlus naują failą naršyklės jį pasiima iškart.
+- `scheme_css` riba dabar 256 KB.
+- Paslėpta schema atsidaro konstruktoriuje ir per `?scheme=ID`.
+- `el-temp` grynos spalvos: įrašyti MID1 arba MID2 (kitaip spalva tarpinė).
+- Daviklio užrašas telefone pataisytas 11-27.
 
 ## Pakeitimai
 
-### v3.3 (2026-12-15) – dar neįkelta serveryje
+### v3.3.1 (2026-12-15) – įkelta į jonis (Jonas)
+- Šablonuose `t-M[{T00}]` → `t-M[min(99,{T00})]`: nuo 100° spalva virsdavo mėlyna arba žalia. Savo schemose daviklių, kurie gali viršyti 100° (dūmai), šablone rašyti `t-M[min(99,{Txx})]`.
+
+### v3.3 (2026-12-15)
 - `el-gx-status` – būsena žodžiais (text). Žodžiai yra CSS faile, šablone užtenka vienos eilutės:
   - židinys / katilas: `<small>Židinys</small><i class=coo-{Coo}></i>` → Nekūrenama, Užkuriama, Dega, Ilsisi, Pakurstoma;
   - bet kuris išėjimas: `<small>Siurblys</small><i class=qM[floor({O00}/2)-2*floor({O00}/4)]></i>` → Stovi / Dirba;
@@ -31,7 +38,7 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 - `el-gx-towel` – pridėtos kylančios šilumos „žiežirbos“, kaip radiatoriams.
 - Naudojama: vitkir.term.lt (`el-gx-status`, kol kas per schemos CSS). `el-gx-fan`, `el-gx-lvl`, `el-gx-zone` – dar neišbandyti tikroje schemoje.
 
-### v3.2 (2026-12-07) – dar neįkelta serveryje
+### v3.2 (2026-12-07) – įkelta su v3.3
 - `el-gx-laddomat` – ladomatas (žalvarinis blokas su siurbliu).
 - `el-gx-valve2` – 2 eigų vožtuvas (output, valve-2way).
 - `el-gx-label` – įrenginio pavadinimas (maža plokštelė).
