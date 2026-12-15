@@ -15,6 +15,17 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 
 ## Pakeitimai
 
+### v3.3 (2026-12-15) – dar neįkelta serveryje
+- `el-gx-status` – būsena žodžiais (text). Žodžiai yra CSS faile, šablone užtenka vienos eilutės:
+  - židinys / katilas: `<small>Židinys</small><i class=coo-{Coo}></i>` → Nekūrenama, Užkuriama, Dega, Ilsisi, Pakurstoma;
+  - bet kuris išėjimas: `<small>Siurblys</small><i class=qM[floor({O00}/2)-2*floor({O00}/4)]></i>` → Stovi / Dirba;
+  - savi žodžiai: `<i class=q… data-y="Šildomos" data-n="Stovi"></i>`.
+- `el-gx-fan` – lauko bloko ventiliatorius (pump, output): pilkas stovi, įjungus žalias ir sukasi.
+- `el-gx-lvl` – plona juosta (color-gauge); papildomos klasės `el-gx-tilt` (pakreipta, ant saulės kolektoriaus), `el-gx-up` / `el-gx-dn` (dvipusė: iš tinklo / į tinklą).
+- `el-gx-zone` – kambario plotas nusidažo pagal skirtumą nuo užduotos (mėlyna – šalta, žalia – kaip užduota, geltona – per šilta): `<i style=--d:M[{T00}-{Fl1_Fz}]></i>`.
+- `el-gx-towel` – pridėtos kylančios šilumos „žiežirbos“, kaip radiatoriams.
+- Naudojama: vitkir.term.lt (`el-gx-status`, kol kas per schemos CSS). `el-gx-fan`, `el-gx-lvl`, `el-gx-zone` – dar neišbandyti tikroje schemoje.
+
 ### v3.2 (2026-12-07) – dar neįkelta serveryje
 - `el-gx-laddomat` – ladomatas (žalvarinis blokas su siurbliu).
 - `el-gx-valve2` – 2 eigų vožtuvas (output, valve-2way).
