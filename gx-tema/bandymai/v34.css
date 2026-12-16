@@ -33,7 +33,7 @@
 :is(#sc-main,#sc-repository) .el-gx-dev .s-2::after{content:attr(data-s2)}
 :is(#sc-main,#sc-repository) .el-gx-dev .s-3::after{content:attr(data-s3)}
 :is(#sc-main,#sc-repository) .el-gx-dev .s-4::after{content:attr(data-s4)}
-:is(#sc-main,#sc-repository) .el-gx-dev :is(.s-1,.s-2,.s-3,.s-4){--c:var(--ac);color:color-mix(in srgb,var(--ac) 75%%,#0f172a)}
+:is(#sc-main,#sc-repository) .el-gx-dev :is(.s-1,.s-2,.s-3,.s-4){--c:var(--ac);color:color-mix(in srgb,var(--ac) 75%,#0f172a)}
 :is(#sc-main,#sc-repository) .el-gx-dev .r-0{display:none}
 :is(#sc-main,#sc-repository) .el-gx-dev .q1[data-y]::after{content:attr(data-y)}
 :is(#sc-main,#sc-repository) .el-gx-dv-fire{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%2010.941c2.333-3.308.167-7.823-1-8.941c0%203.395-2.235%205.299-3.667%206.706c-1.43%201.408-2.333%203.621-2.333%205.588c0%203.704%203.134%206.706%207%206.706s7-3.002%207-6.706c0-1.712-1.232-4.403-2.333-5.588c-2.084%203.353-3.257%203.353-4.667%202.235%27/%3E%3C/svg%3E")}
