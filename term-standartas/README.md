@@ -45,8 +45,23 @@ Kiekvienas schemos CSS gabalas turi pradžios ir pabaigos žymę, kad jį būtų
 - PID: `el-gx-col` stulpelis (Paduodama / Užduota / Atidarymas / Korekcijos) + `el-gx-seg` mygtukai +5° / 0° / −3° + „Keisti užduotį“ (`pidDefaultTempChange`).
 - Paspaudus daviklį – atsidaro Katilinės grafikas (`graph_id` = Katilinė).
 
-**Telefonas** – 380 pločio, aukštis pagal turinį:
-orai (356×192) → svarbiausia būsena (`el-gx-note` arba `el-gx-status`) → antraštė „Kambariai“ (`el-gx-h`) → `el-gx-loop` kortelės 356×120 kas 126 px.
+**Telefonas** – 380 pločio, aukštis pagal turinį. Visi elementai 356 pločio, x = 12, tarpas 8 px. Schemos CSS – tik fonas ir langai, dydžiai ateina iš temos (`el-gx-ph`).
+
+Eilė visada ta pati (ko nėra – praleidžiama):
+1. **Orai** – `el-gx-weather el-gx-ph` (356×168). Jei yra lauko daviklis – jo temperatūra orų kortelėje.
+2. **Katilai** – po kortelę `el-gx-dev` kiekvienam: malkinis `el-gx-dv-fire` (būsena `coo-{Coo}`), dujinis / dyzelinis / granulinis `el-gx-dv-boil` (būsena iš išėjimo).
+3. **Šilumos siurblys** – `el-gx-dev el-gx-dv-hp` (Šildo / Stovi, paduodama temperatūra).
+4. **Boileris** – `el-gx-dev el-gx-dv-dhw` (Šildomas / Nešildomas, viršaus temperatūra, apačia papildomoje eilutėje).
+5. **Saulės kolektorius** – `el-gx-dev el-gx-dv-sun` (kolektoriaus temperatūra, siurblio greitis ir boilerio apačia papildomoje eilutėje).
+6. **Apšvietimas, kiti įrenginiai** – `el-gx-dv-light`, `el-gx-dv-pump`.
+7. **Antraštė** – `el-gx-h el-gx-ph`: „Kambariai“ / „Grindys“ / „Radiatoriai“.
+8. **Kontūrai** – `el-gx-loop el-gx-ph` 356×120 kas 126 px.
+
+`el-gx-dev` kortelė (356×68, kas 76 px). Šablonas, kurio nereikalingas dalis galima išmesti:
+`<b class=n>Pavadinimas</b><i class=qM[floor({O00}/2)-2*floor({O00}/4)] data-y=Šildo data-n=Stovi></i><b class=v>{T00}°<i class=t-M[min(99,{T00})]></i></b><small>Apačia <b>{T00}°</b></small>`
+- Būsena: išėjimui `qM[…{O00}…]`, katilui `coo-{Coo}`, keli išėjimai – `qM[max(…,…)]`. Nėra būsenos – `<i>` nerašyti.
+- Temperatūros nėra – `<b class=v>` nerašyti. Spalva pagal standartinę skalę.
+- Paspaudus – atidaro to įrenginio grafiką (`graph_id`).
 
 ## 4. Šablonų taisyklės
 
@@ -89,4 +104,5 @@ orai (356×192) → svarbiausia būsena (`el-gx-note` arba `el-gx-status`) → a
 
 ## 8. Pakeitimų žurnalas
 
+- 2026-12-16 – telefono schemos eilė ir `el-gx-dev` kortelė (tema v3.4).
 - 2026-12-16 – standartas užrašytas. Tema v3.3.1 serveryje. Laikini temos blokai išimti iš vitkir, ev, liepu; `min(99,…)` pritaikyta vitkir, liepu, romas, algimantas.
