@@ -7,6 +7,12 @@ Tikslas: kai randam klaidą ar darom patobulinimą, žinom, **kur** jis gyvena i
 
 ---
 
+## 0. Pagrindinė taisyklė
+
+- Pirmiausia naudojame tai, kas jau yra temoje: tos pačios ikonos, spalvos, apskritimai, būsenų žodžiai (pvz. šilumos siurblys – namukas, boileris – lašelis, katilas – ugnelė, aktyvus – oranžinis pulsuojantis apskritimas).
+- Ko temoje nėra – kuriame pagal tas pačias taisykles kaip esami elementai, kad atrodytų kaip vienos šeimos.
+- Jei neaišku, ką naudoti – **pirma klausiame**, tik tada darome.
+
 ## 1. Trys stiliaus sluoksniai
 
 | Sluoksnis | Kur | Kas ten | Kas keičia |
@@ -104,5 +110,6 @@ Eilė visada ta pati (ko nėra – praleidžiama):
 
 ## 8. Pakeitimų žurnalas
 
+- 2026-12-16 – pagrindinė taisyklė: naudoti esamus temos elementus, neaišku – klausti. `el-gx-fan` sukasi ir pagal šabloną (keli išėjimai).
 - 2026-12-16 – telefono schemos eilė ir `el-gx-dev` kortelė (tema v3.4).
 - 2026-12-16 – standartas užrašytas. Tema v3.3.1 serveryje. Laikini temos blokai išimti iš vitkir, ev, liepu; `min(99,…)` pritaikyta vitkir, liepu, romas, algimantas.

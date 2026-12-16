@@ -64,6 +64,9 @@
 :is(#sc-main,#sc-repository) .el-gx-loop.el-gx-ph .lx{gap:2px}
 :is(#sc-main,#sc-repository) .el-gx-loop.el-gx-ph .ln{font-size:17px}
 :is(#sc-main,#sc-repository) .el-gx-h.el-gx-ph{width:356px;font:700 13px/1 system-ui,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#64748b;background:none;border:0;box-shadow:none}
+#sc-main .el-gx-fan:has(.q1){border-color:#22c55e;box-shadow:inset 0 2px 8px rgba(15,23,42,.18),0 0 0 4px rgba(34,197,94,.18)}
+#sc-main .el-gx-fan:has(.q1)>div{background:#15803d;animation:gx-fan 1.1s linear infinite}
+#sc-main .el-gx-fan>div>*{display:none}
 #sc-repository .el-gx-dev{width:150px;min-height:44px;padding:6px 8px 6px 44px;font-size:12px}
 #sc-repository .el-gx-dev::before{left:6px;width:30px;height:30px;margin-top:-15px}
 #sc-repository .el-gx-dev::after{left:13px;width:16px;height:16px;margin-top:-8px}

@@ -2,6 +2,10 @@
 
 Pirmiausia perskaityk `README.md` (standartas). Čia – techninės pastabos, kad nereikėtų jų atrasti iš naujo.
 
+## Pagrindinė taisyklė
+- Naudoti esamus temos elementus ir ikonas (žr. README 0 skyrių). Naujus kurti tik pagal tų pačių elementų taisykles. Neaišku – paklausti prieš darant.
+- Spp (saulės siurblys): >0 – dirba (taip rodo ir platforma), 101 – dirba pilnu (kai daviklis T20 neveikia).
+
 ## Prisijungimas
 - Visi subdomenai – tas pats prisijungimas. Naudotojas jungiasi **pats, ranka** vidinėje naršyklėje.
   Jei prisijungimas įvedamas per kortelę, Claude programa toje svetainėje blokuoja scenarijus (iki programos perkrovimo).
