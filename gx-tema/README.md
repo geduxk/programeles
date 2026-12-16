@@ -25,7 +25,7 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 ## Pakeitimai
 
 ### v3.4 (2026-12-16) – siųsti Jonui
-- `el-gx-dev` – telefono įrenginio kortelė (text, temp, output): ikona apskritime, pavadinimas, būsena žodžiais, didelė temperatūra, papildoma eilutė. Ikonos kaip `el-gx-heat` / `el-gx-dhw` / `el-gx-fire`: papildoma klasė `el-gx-dv-fire` (ugnelė), `-boil` (katilas), `-hp` (namukas – šilumos siurblys), `-dhw` (lašelis – boileris), `-sun` (saulė), `-light` (lemputė), `-pump` (siurblys). Aktyvus – oranžinis pulsuojantis apskritimas (saulė, lemputė – geltona).
+- `el-gx-dev` – telefono įrenginio kortelė (text, temp, output): ikona apskritime, pavadinimas, būsena žodžiais, didelė temperatūra, papildoma eilutė. Ikonos kaip `el-gx-heat` / `el-gx-dhw` / `el-gx-fire`: papildoma klasė `el-gx-dv-fire` (ugnelė), `-boil` (kitas katilas – ta pati temos ugnelė), `-hp` (namukas – šilumos siurblys), `-dhw` (lašelis – boileris), `-sun` (saulė), `-light` (lemputė), `-pump` (siurblys). Aktyvus – oranžinis pulsuojantis apskritimas (saulė, lemputė – geltona).
   - Šablonas: `<b class=n>Pavadinimas</b><i class=qM[floor({O00}/2)-2*floor({O00}/4)] data-y=Šildo data-n=Stovi></i><b class=v>{T00}°<i class=t-M[min(99,{T00})]></i></b><small>Papildoma eilutė</small>`
   - Keli būsenos žodžiai: `<i class=s-M[skaičius] data-s0=… data-s1=… … data-s4=…>` (1–4 – aktyvi).
   - Dalis, rodoma tik kai sąlyga 1: `<span class=r-M[sąlyga]>…</span>`.
