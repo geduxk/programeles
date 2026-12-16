@@ -24,6 +24,17 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
 
 ## Pakeitimai
 
+### v3.4 (2026-12-16) – siųsti Jonui
+- `el-gx-dev` – telefono įrenginio kortelė (text, temp, output): ikona apskritime, pavadinimas, būsena žodžiais, didelė temperatūra, papildoma eilutė. Ikonos kaip `el-gx-heat` / `el-gx-dhw` / `el-gx-fire`: papildoma klasė `el-gx-dv-fire` (ugnelė), `-boil` (katilas), `-hp` (namukas – šilumos siurblys), `-dhw` (lašelis – boileris), `-sun` (saulė), `-light` (lemputė), `-pump` (siurblys). Aktyvus – oranžinis pulsuojantis apskritimas (saulė, lemputė – geltona).
+  - Šablonas: `<b class=n>Pavadinimas</b><i class=qM[floor({O00}/2)-2*floor({O00}/4)] data-y=Šildo data-n=Stovi></i><b class=v>{T00}°<i class=t-M[min(99,{T00})]></i></b><small>Papildoma eilutė</small>`
+  - Keli būsenos žodžiai: `<i class=s-M[skaičius] data-s0=… data-s1=… … data-s4=…>` (1–4 – aktyvi).
+  - Dalis, rodoma tik kai sąlyga 1: `<span class=r-M[sąlyga]>…</span>`.
+  - Įspėjimo trikampis ant ikonos: `<i class=a-M[sąlyga]></i>`.
+- `el-gx-note el-gx-warn` – įspėjimas su linijiniu trikampiu vietoj taško.
+- `el-gx-fan` sukasi ir pagal šabloną: `<i class=qM[…]></i>` (pvz. kai aktyvus bet kuris iš kelių išėjimų).
+- `el-gx-ph` – telefono dydžiai (356 pločio) orams `el-gx-weather`, kontūrams `el-gx-loop`, antraštei `el-gx-h`.
+- Naudojama: gx.term.lt (telefono schema, ventiliatorius, saulės įspėjimas), kol kas per schemos CSS „laikinai v3.4“.
+
 ### v3.3.1 (2026-12-15) – įkelta į jonis (Jonas)
 - Šablonuose `t-M[{T00}]` → `t-M[min(99,{T00})]`: nuo 100° spalva virsdavo mėlyna arba žalia. Savo schemose daviklių, kurie gali viršyti 100° (dūmai), šablone rašyti `t-M[min(99,{Txx})]`.
 

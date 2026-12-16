@@ -28,6 +28,7 @@ Pakeiskite T00 / O00 savo davikliu ir isejimu, kontura Fl1 - savo kontuuro numer
 @tpl el-gx-title: Pavadinimas
 @tpl el-gx-label: Įrenginys
 @tpl el-gx-seg: Mygtukas
+@tpl el-gx-dev: <b class=n>Pavadinimas</b><i class=qM[floor({O00}/2)-2*floor({O00}/4)]></i><b class=v>{T00}°<i class=t-M[min(99,{T00})]></i></b><small>Papildoma eilutė</small>
 @tpl el-gx-status: <small>Židinys</small><i class=coo-{Coo}></i>
 @tpl el-gx-zone: <i style=--d:M[{T00}-{Fl1_Fz}]></i>
 @tpl el-gx-col: <span class="r big"><small>Pavadinimas</small><b>{T00}°</b><i class=t-M[min(99,{T00})]></i></span><span class=r><small>Eilutė</small><b>{T00}°</b></span>
@@ -81,6 +82,7 @@ el-gx-laddomat
 el-gx-valve2
 el-gx-towel
 el-gx-fan
+el-gx-dev
 */
 :is(#sc-main,#sc-repository) .el-gx-lamp{width:20px;height:20px;background:#94a3b8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 10.941c2.333-3.308.167-7.823-1-8.941c0 3.395-2.235 5.299-3.667 6.706c-1.43 1.408-2.333 3.621-2.333 5.588c0 3.704 3.134 6.706 7 6.706s7-3.002 7-6.706c0-1.712-1.232-4.403-2.333-5.588c-2.084 3.353-3.257 3.353-4.667 2.235%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 10.941c2.333-3.308.167-7.823-1-8.941c0 3.395-2.235 5.299-3.667 6.706c-1.43 1.408-2.333 3.621-2.333 5.588c0 3.704 3.134 6.706 7 6.706s7-3.002 7-6.706c0-1.712-1.232-4.403-2.333-5.588c-2.084 3.353-3.257 3.353-4.667 2.235%27/%3E%3C/svg%3E") center/contain no-repeat;border:0;box-shadow:none}
 :is(#sc-main,#sc-repository) .el-gx-lamp:is(.on,.run,:has(.q1)){background:#f97316;animation:gx-flick .6s ease-in-out infinite alternate}
@@ -117,6 +119,7 @@ el-gx-floorlamp
 ##temp
 el-gx-temp-bar
 el-gx-tile
+el-gx-dev
 */
 :is(#sc-main,#sc-repository) .el-gx-temp{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.08);border-left:3px solid #cbd5e1;border-radius:10px;box-shadow:0 3px 12px rgba(15,23,42,.10);color:#0f172a;text-shadow:none;white-space:nowrap;box-sizing:border-box;font:600 18px/1 system-ui,Segoe UI,Roboto,sans-serif;height:34px;min-width:108px;padding:0 10px;display:flex;align-items:center}
 :is(#sc-main,#sc-repository) .el-gx-temp>div,:is(#sc-main,#sc-repository) .el-gx-temp>div>span{display:contents}
@@ -202,6 +205,7 @@ el-gx-note
 el-gx-col
 el-gx-status
 el-gx-zone
+el-gx-dev
 */
 :is(#sc-main,#sc-repository) .el-gx-h{width:880px;text-align:left;box-sizing:border-box;background:none;border:0;border-bottom:1px solid #cbd5e1;box-shadow:none;padding:0 0 5px;font:700 12px/1 system-ui,Segoe UI,Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#64748b;text-shadow:none;white-space:nowrap}
 :is(#sc-main,#sc-repository) .el-gx-h>div,:is(#sc-main,#sc-repository) .el-gx-h>div *{font:inherit;color:inherit;text-shadow:none}
@@ -465,6 +469,88 @@ el-gx-seg
 #sc-repository .el-gx-status>div::after{content:"Būsena";font-size:13px}
 #sc-repository .el-gx-fan{width:52px;height:52px}
 #sc-repository .el-gx-lvl{height:70px}
+
+/* v23: telefono įrenginio kortelė el-gx-dev (+ el-gx-dv-…), telefono dydžiai el-gx-ph */
+:is(#sc-main,#sc-repository) .el-gx-dev{width:356px;min-height:68px;box-sizing:border-box;padding:10px 14px 10px 68px;background:rgba(255,255,255,.95);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 3px 12px rgba(15,23,42,.08);font:700 15px/1.2 system-ui,"Segoe UI",Roboto,sans-serif;color:#0f172a;text-align:left;text-shadow:none;white-space:nowrap;--ic:#94a3b8;--bg:#f1f5f9;--ac:#22c55e}
+:is(#sc-main,#sc-repository) .el-gx-dev>div{text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;row-gap:2px;width:100%;height:100%;font:inherit;color:inherit}
+:is(#sc-main,#sc-repository) .el-gx-dev>div>span{display:contents}
+:is(#sc-main,#sc-repository) .el-gx-dev::before{content:"";position:absolute;left:14px;top:50%;width:40px;height:40px;margin-top:-20px;box-sizing:border-box;border-radius:50%;background:#fff;border:1px solid #cbd5e1;box-shadow:0 2px 6px rgba(15,23,42,.18);transition:background .4s,border-color .4s}
+:is(#sc-main,#sc-repository) .el-gx-dev::after{content:"";position:absolute;left:24px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--ic);-webkit-mask:var(--m,url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M14%2014.8V4a2%202%200%200%200-4%200v10.8a4%204%200%201%200%204%200z%27/%3E%3C/svg%3E")) center/contain no-repeat;mask:var(--m,url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M14%2014.8V4a2%202%200%200%200-4%200v10.8a4%204%200%201%200%204%200z%27/%3E%3C/svg%3E")) center/contain no-repeat;transition:background .4s}
+:is(#sc-main,#sc-repository) .el-gx-dev .n{grid-column:1;font:700 15px/1.2 system-ui,"Segoe UI",sans-serif;color:#0f172a;overflow:hidden;text-overflow:ellipsis}
+:is(#sc-main,#sc-repository) .el-gx-dev .v{grid-column:2;grid-row:1/span 2;font:700 26px/1 system-ui,"Segoe UI",sans-serif;color:#0f172a;text-align:right}
+:is(#sc-main,#sc-repository) .el-gx-dev .v i{display:none}
+:is(#sc-main,#sc-repository) .el-gx-dev .v:has([class^=t-16],[class^=t-17],[class^=t-18],[class^=t-19],[class^=t-2]:not([class^="t-2."],[class="t-2"])){color:#15803d}
+:is(#sc-main,#sc-repository) .el-gx-dev .v:has([class^=t-3]:not([class^="t-3."],[class="t-3"]),[class^=t-40],[class^=t-41],[class^=t-42],[class^=t-43],[class^=t-44]){color:#c2410c}
+:is(#sc-main,#sc-repository) .el-gx-dev .v:has([class^=t-45],[class^=t-46],[class^=t-47],[class^=t-48],[class^=t-49],[class^=t-5]:not([class^="t-5."],[class="t-5"]),[class^=t-6]:not([class^="t-6."],[class="t-6"]),[class^=t-7]:not([class^="t-7."],[class="t-7"]),[class^=t-8]:not([class^="t-8."],[class="t-8"]),[class^=t-9]:not([class^="t-9."],[class="t-9"])){color:#dc2626}
+:is(#sc-main,#sc-repository) .el-gx-dev .v:has([class^=t-]):not(:has([class^=t-16],[class^=t-17],[class^=t-18],[class^=t-19],[class^=t-2]:not([class^="t-2."],[class="t-2"]),[class^=t-3]:not([class^="t-3."],[class="t-3"]),[class^=t-40],[class^=t-41],[class^=t-42],[class^=t-43],[class^=t-44],[class^=t-45],[class^=t-46],[class^=t-47],[class^=t-48],[class^=t-49],[class^=t-5]:not([class^="t-5."],[class="t-5"]),[class^=t-6]:not([class^="t-6."],[class="t-6"]),[class^=t-7]:not([class^="t-7."],[class="t-7"]),[class^=t-8]:not([class^="t-8."],[class="t-8"]),[class^=t-9]:not([class^="t-9."],[class="t-9"]))){color:#2563eb}
+:is(#sc-main,#sc-repository) .el-gx-dev small{grid-column:1/-1;font:600 12px/1.3 system-ui,"Segoe UI",sans-serif;color:#64748b;overflow:hidden;text-overflow:ellipsis}
+:is(#sc-main,#sc-repository) .el-gx-dev small b{font-weight:700;color:#334155}
+:is(#sc-main,#sc-repository) .el-gx-dev>div>span>i{--c:#94a3b8;grid-column:1;font:600 13px/1.2 system-ui,"Segoe UI",sans-serif;font-style:normal;color:#64748b;display:inline-flex;align-items:center;gap:6px}
+:is(#sc-main,#sc-repository) .el-gx-dev>div>span>i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+:is(#sc-main,#sc-repository) .el-gx-dev .q0::after{content:"Stovi"}
+:is(#sc-main,#sc-repository) .el-gx-dev .q1{--c:#22c55e;color:#15803d}
+:is(#sc-main,#sc-repository) .el-gx-dev .q1::after{content:"Dirba"}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-0::after{content:"Nekūrenama"}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-1{--c:#f59e0b;color:#b45309}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-1::after{content:"Užkuriama"}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-2{--c:#f97316;color:#c2410c}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-2::after{content:"Dega"}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-3{--c:#3b82f6;color:#1d4ed8}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-3::after{content:"Ilsisi"}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-4{--c:#f59e0b;color:#b45309}
+:is(#sc-main,#sc-repository) .el-gx-dev .coo-4::after{content:"Pakurstoma"}
+:is(#sc-main,#sc-repository) .el-gx-dev .q0[data-n]::after{content:attr(data-n)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-0::after{content:attr(data-s0)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-1::after{content:attr(data-s1)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-2::after{content:attr(data-s2)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-3::after{content:attr(data-s3)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-4::after{content:attr(data-s4)}
+:is(#sc-main,#sc-repository) .el-gx-dev :is(.s-1,.s-2,.s-3,.s-4){--c:var(--ac);color:color-mix(in srgb,var(--ac) 75%,#0f172a)}
+:is(#sc-main,#sc-repository) .el-gx-dev .r-0{display:none}
+:is(#sc-main,#sc-repository) .el-gx-dev .q1[data-y]::after{content:attr(data-y)}
+:is(#sc-main,#sc-repository) .el-gx-dv-fire{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%2010.941c2.333-3.308.167-7.823-1-8.941c0%203.395-2.235%205.299-3.667%206.706c-1.43%201.408-2.333%203.621-2.333%205.588c0%203.704%203.134%206.706%207%206.706s7-3.002%207-6.706c0-1.712-1.232-4.403-2.333-5.588c-2.084%203.353-3.257%203.353-4.667%202.235%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-hp{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M5%2012H3l9-9l9%209h-2M5%2012v7a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2v-7M9%2021v-6a2%202%200%200%201%202-2h2a2%202%200%200%201%202%202v6%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-dhw{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M7.5%2019.4c2.6%202.1%206.4%202.1%209%200s3.3-5.7%201.6-8.5l-4.9-7.3a1.4%201.4%200%200%200-2.3%200l-4.9%207.3c-1.7%202.8-1%206.4%201.5%208.5z%27/%3E%3Cpath%20d=%27M10%2015.5c0%201.2%201%202%202%202%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-light{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M9%2018h6M10%2021h4M12%203a6%206%200%200%200-4%2010.5c.8.8%201%201.5%201%202.5h6c0-1%20.2-1.7%201-2.5A6%206%200%200%200%2012%203z%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-boil{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect%20x=%274%27%20y=%272%27%20width=%2716%27%20height=%2720%27%20rx=%272%27/%3E%3Cpath%20d=%27M12%2017c1.7%200%203-1.1%203-2.8%200-1.5-1-2.6-1.8-3.4%200%201-.5%201.7-1.3%201.7.3-1.5-.4-2.8-1.7-3.8%200%201.7-2.2%203-2.2%205.5%200%201.7%201.6%202.8%204%202.8z%27/%3E%3Cpath%20d=%27M8%205h8%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-sun{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%274%27/%3E%3Cpath%20d=%27M12%202v2M12%2020v2M4.9%204.9l1.4%201.4M17.7%2017.7l1.4%201.4M2%2012h2M20%2012h2M4.9%2019.1l1.4-1.4M17.7%206.3l1.4-1.4%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-pump{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%207l4.5%207.5h-9z%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-fire{--ac:#f97316}
+:is(#sc-main,#sc-repository) .el-gx-dv-boil{--ac:#f97316}
+:is(#sc-main,#sc-repository) .el-gx-dv-hp{--ac:#f97316}
+:is(#sc-main,#sc-repository) .el-gx-dv-dhw{--ac:#f97316}
+:is(#sc-main,#sc-repository) .el-gx-dv-sun{--ac:#eab308}
+:is(#sc-main,#sc-repository) .el-gx-dv-light{--ac:#eab308}
+:is(#sc-main,#sc-repository) .el-gx-dv-pump{--ac:#22c55e}
+#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4){border-color:color-mix(in srgb,var(--ac) 35%,#e2e8f0)}
+#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::before{background:color-mix(in srgb,var(--ac) 9%,#fff);border-color:var(--ac)}
+#sc-main :is(.el-gx-dv-fire,.el-gx-dv-boil,.el-gx-dv-hp,.el-gx-dv-dhw):has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::before{animation:gx-pulse-o 1.4s ease-out infinite}
+#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{background:var(--ac)}
+#sc-main .el-gx-dv-pump:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{animation:gx-fan 1.6s linear infinite}
+#sc-main .el-gx-dv-sun:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{animation:gx-fan 9s linear infinite}
+#sc-main .el-gx-dv-light:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::before{box-shadow:0 0 18px 4px color-mix(in srgb,var(--ac) 45%,transparent)}
+@keyframes gx-dv-fl{from{transform:scale(1)}to{transform:scale(1.12) translateY(-1px)}}
+:is(#sc-main,#sc-repository) .el-gx-weather.el-gx-ph{width:356px;height:168px;padding:6px 14px;font-size:44px}
+#sc-main .el-gx-weather.el-gx-ph iframe{pointer-events:none}
+:is(#sc-main,#sc-repository) .el-gx-loop.el-gx-ph{width:356px;height:120px}
+:is(#sc-main,#sc-repository) .el-gx-loop.el-gx-ph .lx{gap:2px}
+:is(#sc-main,#sc-repository) .el-gx-loop.el-gx-ph .ln{font-size:17px}
+:is(#sc-main,#sc-repository) .el-gx-h.el-gx-ph{width:356px;font:700 13px/1 system-ui,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#64748b;background:none;border:0;box-shadow:none}
+#sc-main .el-gx-fan:has(.q1){border-color:#22c55e;box-shadow:inset 0 2px 8px rgba(15,23,42,.18),0 0 0 4px rgba(34,197,94,.18)}
+#sc-main .el-gx-fan:has(.q1)>div{background:#15803d;animation:gx-fan 1.1s linear infinite}
+#sc-main .el-gx-fan>div>*{display:none}
+#sc-repository .el-gx-dev{width:150px;min-height:44px;padding:6px 8px 6px 44px;font-size:12px}
+#sc-repository .el-gx-dev::before{left:6px;width:30px;height:30px;margin-top:-15px}
+#sc-repository .el-gx-dev::after{left:13px;width:16px;height:16px;margin-top:-8px}
+#sc-repository .el-gx-dev>div{font-size:0!important}
+#sc-repository .el-gx-dev>div::after{content:"Įrenginys";font-size:12px}
+:is(#sc-main,#sc-repository) .el-gx-note.el-gx-warn{padding-left:34px}
+:is(#sc-main,#sc-repository) .el-gx-note.el-gx-warn::before{left:10px;width:18px;height:18px;margin-top:-9px;border-radius:0;background:#d97706;box-shadow:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 9v4M12 16h.01%27/%3E%3Cpath d=%27M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 9v4M12 16h.01%27/%3E%3Cpath d=%27M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0z%27/%3E%3C/svg%3E") center/contain no-repeat}
+:is(#sc-main,#sc-repository) .el-gx-dev .a-0{display:none}
+:is(#sc-main,#sc-repository) .el-gx-dev .a-1{position:absolute;left:42px;top:5px;width:22px;height:22px;padding:0;box-sizing:border-box;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23d97706%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 9v4M12 16h.01%27/%3E%3Cpath d=%27M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0z%27/%3E%3C/svg%3E") center/14px no-repeat;border:1px solid #f59e0b;box-shadow:0 2px 6px rgba(15,23,42,.18);animation:gx-pulse-a 1.4s ease-out infinite}
+:is(#sc-main,#sc-repository) .el-gx-dev .a-1::before,:is(#sc-main,#sc-repository) .el-gx-dev .a-1::after{display:none}
+#sc-main .el-gx-dev:has(.a-1){border-color:#fcd34d}
+@keyframes gx-pulse-a{from{box-shadow:0 0 0 0 #f59e0b99}to{box-shadow:0 0 0 7px #f59e0b00}}
 
 /* biblioteka konstruktoriuje: tik perziura */
 #sc-repository :is(.el-gx-temp,.el-gx-temp-mini,.el-gx-temp-bar,.el-gx-delta,.el-gx-h,.el-gx-title,.el-gx-card,.el-gx-chip,.el-gx-weather,.el-gx-boiler,.el-gx-btn,.el-gx-loop,.el-gx-loop-chip,.el-gx-loop-pill)>div{font-size:0!important}
