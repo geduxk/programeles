@@ -1,0 +1,43 @@
+/* Langai kaip algimanto */
+.dx-common{background:rgba(255,255,255,.97)!important;border:1px solid rgba(15,23,42,.10)!important;border-radius:18px!important;box-shadow:0 24px 60px rgba(15,23,42,.28)!important;font-family:system-ui,Segoe UI,Roboto,sans-serif!important;overflow:hidden;}
+.dx-common .dx-head{background:transparent!important;border:0!important;padding:16px 22px 8px!important;}
+.dx-common .dx-head h3{font:600 14px system-ui,Segoe UI,sans-serif!important;color:#64748b!important;margin:0!important;text-shadow:none!important;}
+.dx-common .dx-head h3 small{font-size:12px!important;color:#94a3b8!important;}
+.dx-common .dx-head h3 div{font-size:24px!important;color:#15803d!important;margin-top:2px!important;}
+.dx-common .dx-close{scale:1.5;top:16px!important;right:18px!important;}
+.dx-common .lbuttons{padding:12px 22px 18px!important;border-top:1px solid #e2e8f0!important;background:transparent!important;}
+.dx-common .lbutton{height:46px!important;padding:0 28px!important;border-radius:12px!important;border:0!important;background:#2563eb!important;color:#ffffff!important;font:700 15px system-ui,Segoe UI,sans-serif!important;letter-spacing:.05em;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.35)!important;text-shadow:none!important;}
+.dx-common .lbutton:hover{background:#1d4ed8!important;}
+#medit .medit-sect{padding:6px 22px 10px!important;}
+#medit .medit-sect .label{font-size:12px!important;letter-spacing:.05em;text-transform:uppercase;color:#64748b!important;margin:0 0 8px!important;}
+#medit-GK-list label{display:flex!important;align-items:center;min-height:46px;box-sizing:border-box;padding:6px 14px!important;margin:0 0 6px!important;border-radius:12px!important;background:#f8fafc!important;border:1px solid #e2e8f0!important;font-size:15px!important;font-weight:600!important;color:#334155!important;transition:.15s;}
+#medit-GK-list label:hover{border-color:#93c5fd!important;background:#f0f9ff!important;}
+#medit-GK-list label:has(input:checked){background:#ecfdf5!important;border:2px solid #22c55e!important;color:#15803d!important;font-weight:700!important;}
+#medit-GK-list input{width:20px;height:20px;accent-color:#16a34a;margin:0 12px 0 0!important;flex:none;}
+#cedit .dx-cont{counter-reset:rz;padding:0 14px 4px!important;}
+#cedit .dx-cont>h4{font-size:0!important;margin:12px 0 0 6px!important;line-height:1!important;}
+#cedit .dx-cont>h4::before{counter-increment:rz;content:counter(rz) ;font:700 15px system-ui,Segoe UI,sans-serif;color:#15803d;}
+#cedit .dx-cont>h4::after{content:counter(rz,rzs);font:600 13px system-ui,Segoe UI,sans-serif;color:#64748b;}
+@counter-style rzs{system:cyclic;symbols:\ režimas;}
+#cedit .bar-min{background:#2563eb!important;color:#ffffff!important;border-radius:8px!important;font-weight:700!important;padding:1px 6px!important;}
+#cedit .step-btn{scale:1.6;border-radius:6px!important;background:#eff6ff!important;border:1px solid #93c5fd!important;color:#2563eb!important;font-weight:700!important;cursor:pointer;}
+#cedit .knob{scale:1.25;}
+#calendars h4{background:#f1f5f9!important;border:1px solid #e2e8f0!important;border-radius:10px!important;padding:8px 14px!important;margin:0 0 6px!important;font:700 14px system-ui,Segoe UI,sans-serif!important;color:#334155!important;cursor:pointer;}
+#calendars h4:hover{background:#eff6ff!important;border-color:#93c5fd!important;}
+#calendars h4.active,#calendars h4.opened,#calendars h4.open{background:#ecfdf5!important;border-color:#22c55e!important;color:#15803d!important;}
+#calendars .calendarDay{border-radius:10px;}
+#calendars .calendar-names .label{font-weight:700!important;color:#2563eb!important;}
+#calendars .check{opacity:1!important;background:#ffffff!important;border-radius:5px!important;box-shadow:inset 0 0 0 1px #cbd5e1!important;cursor:pointer;transition:.1s;}
+#calendars .check:hover{background:#bfdbfe!important;}
+#calendars .check.checked{background:#22c55e url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2020%2020%27%3E%3Cpath%20d=%27M5%2010.5l3.2%203.2L15%206.8%27%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%272.6%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E) center/16px no-repeat!important;}
+#calendars .check input{opacity:0!important;cursor:pointer;}
+#calendars .calendar-hour.current .check{box-shadow:inset 0 0 0 2px #93c5fd!important;}
+
+.dx-common{max-width:calc(100vw - 12px)!important;box-sizing:border-box}
+#cedit{width:586px}
+#calendars .calendar-names{vertical-align:top;width:64px}
+#calendars .calendar-section{vertical-align:top;max-width:calc(100% - 70px);overflow-x:auto;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap}
+#calendars .calendarDay{white-space:nowrap}
+#calendars .calendar-section::-webkit-scrollbar{display:none}
+@media (max-width:620px){.dx-common{left:6px!important}.dx-common .lbutton{padding:0 18px!important}}
+/* Langai pabaiga */
