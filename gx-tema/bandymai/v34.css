@@ -72,4 +72,10 @@
 #sc-repository .el-gx-dev::after{left:13px;width:16px;height:16px;margin-top:-8px}
 #sc-repository .el-gx-dev>div{font-size:0!important}
 #sc-repository .el-gx-dev>div::after{content:"Įrenginys";font-size:12px}
+:is(#sc-main,#sc-repository) .el-gx-note.el-gx-warn{padding-left:36px}
+:is(#sc-main,#sc-repository) .el-gx-note.el-gx-warn::before{left:10px;width:20px;height:18px;margin-top:-9px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 22%27%3E%3Cpath d=%27M10.3 1.5L.6 18.3A2 2 0 0 0 2.3 21.3h19.4a2 2 0 0 0 1.7-3L13.7 1.5a2 2 0 0 0-3.4 0z%27 fill=%27%23f59e0b%27/%3E%3Cpath d=%27M12 7.5v6%27 stroke=%27%23422006%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2712%27 cy=%2717.3%27 r=%271.4%27 fill=%27%23422006%27/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none;animation:gx-blink .7s ease-in-out infinite alternate}
+:is(#sc-main,#sc-repository) .el-gx-dev .a-0{display:none}
+:is(#sc-main,#sc-repository) .el-gx-dev .a-1{position:absolute;left:42px;top:4px;width:20px;height:18px;padding:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 22%27%3E%3Cpath d=%27M10.3 1.5L.6 18.3A2 2 0 0 0 2.3 21.3h19.4a2 2 0 0 0 1.7-3L13.7 1.5a2 2 0 0 0-3.4 0z%27 fill=%27%23f59e0b%27/%3E%3Cpath d=%27M12 7.5v6%27 stroke=%27%23422006%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2712%27 cy=%2717.3%27 r=%271.4%27 fill=%27%23422006%27/%3E%3C/svg%3E") center/contain no-repeat;animation:gx-blink .7s ease-in-out infinite alternate}
+:is(#sc-main,#sc-repository) .el-gx-dev .a-1::before,:is(#sc-main,#sc-repository) .el-gx-dev .a-1::after{display:none}
+#sc-main .el-gx-dev:has(.a-1){border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25),0 3px 12px rgba(15,23,42,.08)}
 /* laikinai v3.4 pabaiga */
