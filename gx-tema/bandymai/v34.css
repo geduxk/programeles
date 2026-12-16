@@ -28,28 +28,36 @@
 :is(#sc-main,#sc-repository) .el-gx-dev .coo-4{--c:#f59e0b;color:#b45309}
 :is(#sc-main,#sc-repository) .el-gx-dev .coo-4::after{content:"Pakurstoma"}
 :is(#sc-main,#sc-repository) .el-gx-dev .q0[data-n]::after{content:attr(data-n)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-0::after{content:attr(data-s0)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-1::after{content:attr(data-s1)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-2::after{content:attr(data-s2)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-3::after{content:attr(data-s3)}
+:is(#sc-main,#sc-repository) .el-gx-dev .s-4::after{content:attr(data-s4)}
+:is(#sc-main,#sc-repository) .el-gx-dev :is(.s-1,.s-2,.s-3,.s-4){--c:var(--ac);color:color-mix(in srgb,var(--ac) 75%%,#0f172a)}
+:is(#sc-main,#sc-repository) .el-gx-dev .r-0{display:none}
 :is(#sc-main,#sc-repository) .el-gx-dev .q1[data-y]::after{content:attr(data-y)}
-:is(#sc-main,#sc-repository) .el-gx-dv-fire{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%2022c4%200%207-2.8%207-7%200-3.5-2.2-6-4-8%200%202.5-1.3%204-3%204%20.7-3.5-1-6.7-4-9%200%204-5%207-5%2013%200%204.2%204%207%209%207z%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-fire{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%2010.941c2.333-3.308.167-7.823-1-8.941c0%203.395-2.235%205.299-3.667%206.706c-1.43%201.408-2.333%203.621-2.333%205.588c0%203.704%203.134%206.706%207%206.706s7-3.002%207-6.706c0-1.712-1.232-4.403-2.333-5.588c-2.084%203.353-3.257%203.353-4.667%202.235%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-hp{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M5%2012H3l9-9l9%209h-2M5%2012v7a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2v-7M9%2021v-6a2%202%200%200%201%202-2h2a2%202%200%200%201%202%202v6%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-dhw{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M7.5%2019.4c2.6%202.1%206.4%202.1%209%200s3.3-5.7%201.6-8.5l-4.9-7.3a1.4%201.4%200%200%200-2.3%200l-4.9%207.3c-1.7%202.8-1%206.4%201.5%208.5z%27/%3E%3Cpath%20d=%27M10%2015.5c0%201.2%201%202%202%202%27/%3E%3C/svg%3E")}
+:is(#sc-main,#sc-repository) .el-gx-dv-light{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M9%2018h6M10%2021h4M12%203a6%206%200%200%200-4%2010.5c.8.8%201%201.5%201%202.5h6c0-1%20.2-1.7%201-2.5A6%206%200%200%200%2012%203z%27/%3E%3C/svg%3E")}
 :is(#sc-main,#sc-repository) .el-gx-dv-boil{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect%20x=%274%27%20y=%272%27%20width=%2716%27%20height=%2720%27%20rx=%272%27/%3E%3Cpath%20d=%27M12%2017c1.7%200%203-1.1%203-2.8%200-1.5-1-2.6-1.8-3.4%200%201-.5%201.7-1.3%201.7.3-1.5-.4-2.8-1.7-3.8%200%201.7-2.2%203-2.2%205.5%200%201.7%201.6%202.8%204%202.8z%27/%3E%3Cpath%20d=%27M8%205h8%27/%3E%3C/svg%3E")}
-:is(#sc-main,#sc-repository) .el-gx-dv-hp{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M12%2012c-1-4%201-8%205-8%202%201%200%205-5%208z%27/%3E%3Cpath%20d=%27M12%2012c4-1%208%201%208%205-1%202-5%200-8-5z%27/%3E%3Cpath%20d=%27M12%2012c1%204-1%208-5%208-2-1%200-5%205-8z%27/%3E%3Cpath%20d=%27M12%2012c-4%201-8-1-8-5%201-2%205%200%208%205z%27/%3E%3C/svg%3E")}
-:is(#sc-main,#sc-repository) .el-gx-dv-dhw{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect%20x=%276%27%20y=%272%27%20width=%2712%27%20height=%2720%27%20rx=%275%27/%3E%3Cpath%20d=%27M12%209c-1.5%202-2.3%203.2-2.3%204.4a2.3%202.3%200%200%200%204.6%200C14.3%2012.2%2013.5%2011%2012%209z%27/%3E%3C/svg%3E")}
 :is(#sc-main,#sc-repository) .el-gx-dv-sun{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%274%27/%3E%3Cpath%20d=%27M12%202v2M12%2020v2M4.9%204.9l1.4%201.4M17.7%2017.7l1.4%201.4M2%2012h2M20%2012h2M4.9%2019.1l1.4-1.4M17.7%206.3l1.4-1.4%27/%3E%3C/svg%3E")}
-:is(#sc-main,#sc-repository) .el-gx-dv-light{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M9%2018h6M10%2022h4M12%202a7%207%200%200%200-4%2012.7c.6.5%201%201.3%201%202.3h6c0-1%20.4-1.8%201-2.3A7%207%200%200%200%2012%202z%27/%3E%3C/svg%3E")}
 :is(#sc-main,#sc-repository) .el-gx-dv-pump{--m:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270%200%2024%2024%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%207l4.5%207.5h-9z%27/%3E%3C/svg%3E")}
 :is(#sc-main,#sc-repository) .el-gx-dv-fire{--ac:#f97316}
 :is(#sc-main,#sc-repository) .el-gx-dv-boil{--ac:#f97316}
 :is(#sc-main,#sc-repository) .el-gx-dv-hp{--ac:#0ea5e9}
 :is(#sc-main,#sc-repository) .el-gx-dv-dhw{--ac:#ef4444}
-:is(#sc-main,#sc-repository) .el-gx-dv-sun{--ac:#f59e0b}
+:is(#sc-main,#sc-repository) .el-gx-dv-sun{--ac:#eab308}
 :is(#sc-main,#sc-repository) .el-gx-dv-light{--ac:#eab308}
 :is(#sc-main,#sc-repository) .el-gx-dv-pump{--ac:#22c55e}
-#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4){border-color:color-mix(in srgb,var(--ac) 35%,#e2e8f0)}
-#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4)::before{background:color-mix(in srgb,var(--ac) 16%,#fff);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
-#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4)::after{background:var(--ac)}
-#sc-main :is(.el-gx-dv-hp,.el-gx-dv-pump):has(.q1,.coo-1,.coo-2,.coo-4)::after{animation:gx-fan 1.6s linear infinite}
-#sc-main .el-gx-dv-sun:has(.q1,.coo-1,.coo-2,.coo-4)::after{animation:gx-fan 9s linear infinite}
-#sc-main :is(.el-gx-dv-fire,.el-gx-dv-boil):has(.q1,.coo-1,.coo-2,.coo-4)::after{animation:gx-dv-fl .9s ease-in-out infinite alternate}
-#sc-main .el-gx-dv-light:has(.q1,.coo-1,.coo-2,.coo-4)::before{box-shadow:0 0 18px 4px color-mix(in srgb,var(--ac) 45%,transparent)}
+#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4){border-color:color-mix(in srgb,var(--ac) 35%,#e2e8f0)}
+#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::before{background:color-mix(in srgb,var(--ac) 16%,#fff);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
+#sc-main .el-gx-dev:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{background:var(--ac)}
+#sc-main .el-gx-dv-pump:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{animation:gx-fan 1.6s linear infinite}
+#sc-main .el-gx-dv-hp:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{animation:gx-dv-fl 1.4s ease-in-out infinite alternate}
+#sc-main .el-gx-dv-sun:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{animation:gx-fan 9s linear infinite}
+#sc-main :is(.el-gx-dv-fire,.el-gx-dv-boil):has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::after{animation:gx-dv-fl .9s ease-in-out infinite alternate}
+#sc-main .el-gx-dv-light:has(.q1,.coo-1,.coo-2,.coo-4,.s-1,.s-2,.s-3,.s-4)::before{box-shadow:0 0 18px 4px color-mix(in srgb,var(--ac) 45%,transparent)}
 @keyframes gx-dv-fl{from{transform:scale(1)}to{transform:scale(1.12) translateY(-1px)}}
 :is(#sc-main,#sc-repository) .el-gx-weather.el-gx-ph{width:356px;height:168px;padding:6px 14px;font-size:44px}
 #sc-main .el-gx-weather.el-gx-ph iframe{pointer-events:none}
