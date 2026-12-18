@@ -46,7 +46,8 @@ const WG=cfg.windows?cfg.windows:WIN.map(r=>[r.slice(0,4)]);
 for(const grp of WG){for(const [x,y,w,h] of grp){const gr=g.createLinearGradient(x,y,x+w,y+h);gr.addColorStop(0,'#e0f2fe');gr.addColorStop(1,'#93c5fd');g.fillStyle=gr;g.fillRect(x,y,w,h)}
 for(const [x,y,w,h] of grp){g.strokeStyle='#475569';g.lineWidth=1.5;g.strokeRect(x+.75,y+.75,w-1.5,h-1.5)}
 for(let i=0;i<grp.length;i++)for(let j=i+1;j<grp.length;j++){const a=grp[i],b=grp[j];const x0=Math.max(a[0],b[0]),y0=Math.max(a[1],b[1]),x1=Math.min(a[0]+a[2],b[0]+b[2]),y1=Math.min(a[1]+a[3],b[1]+b[3]);if(x1>x0&&y1>y0){const ux0=Math.min(a[0],b[0]),uy0=Math.min(a[1],b[1]),ux1=Math.max(a[0]+a[2],b[0]+b[2]),uy1=Math.max(a[1]+a[3],b[1]+b[3]);const l=x0>ux0?x0-1:x0+1.5,t=y0>uy0?y0-1:y0+1.5,r=x1<ux1?x1+1:x1-1.5,bt=y1<uy1?y1+1:y1-1.5;const gr=g.createLinearGradient(ux0,uy0,ux1,uy1);gr.addColorStop(0,'#e0f2fe');gr.addColorStop(1,'#93c5fd');g.fillStyle=gr;g.fillRect(l,t,r-l,bt-t)}}
-g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();for(const [x,y,w,h] of grp){if(w>h){g.moveTo(x+(grp.length>1?w*0:0),y+h/2);g.lineTo(x+w,y+h/2)}else{g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h)}}g.stroke()}
+let I=null;if(grp.length==2){const a=grp[0],b=grp[1];const x0=Math.max(a[0],b[0]),y0=Math.max(a[1],b[1]),x1=Math.min(a[0]+a[2],b[0]+b[2]),y1=Math.min(a[1]+a[3],b[1]+b[3]);if(x1>x0&&y1>y0)I=[(x0+x1)/2,(y0+y1)/2]}
+g.strokeStyle='#fff';g.lineWidth=1.5;g.lineCap='square';g.beginPath();for(const [x,y,w,h] of grp){if(w>h){const cy=I?I[1]:y+h/2;let a0=x,a1=x+w;if(I){if(Math.abs(I[0]-x)<Math.abs(I[0]-(x+w)))a0=I[0];else a1=I[0]}g.moveTo(a0,cy);g.lineTo(a1,cy)}else{const cx=I?I[0]:x+w/2;let a0=y,a1=y+h;if(I){if(Math.abs(I[1]-y)<Math.abs(I[1]-(y+h)))a0=I[1];else a1=I[1]}g.moveTo(cx,a0);g.lineTo(cx,a1)}}g.stroke();g.lineCap='butt'}
 for(const [x,y,w,h] of (cfg.columns||[])){g.save();g.shadowColor='rgba(15,23,42,.35)';g.shadowBlur=4;g.shadowOffsetX=1.5;g.shadowOffsetY=2;g.fillStyle='#64748b';g.fillRect(x,y,w,h);g.restore();g.strokeStyle='#334155';g.lineWidth=1.5;g.strokeRect(x+.75,y+.75,w-1.5,h-1.5)}
 for(const [x1,y1,x2,y2,lw] of (cfg.lines||[])){g.strokeStyle='#475569';g.lineWidth=lw;g.lineCap='square';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.lineCap='butt'}
 // durys kaip algimantas
@@ -60,7 +61,7 @@ const R1=[{kind:'wood',rects:[[582,665,108,130],[582,801,108,64]]},{kind:'wood',
 window.CFG1={url:'/files/Untitled.png',cx0:246,cy0:35,cx1:1021,cy1:1016,gmax:-1,
 cls:(r,g,b)=>(Math.abs(r-g)<18&&Math.abs(g-b)<22&&r<185&&r>60)?1:0,rooms:R1,
 eraseWall:[[288,262,30,24],[286,186,34,34],[291,284,21,142]],columns:[[292,194,18,18]],solid:[[466,954,24,23],[565,556,20,106],[485,262,55,23]],
-windows:[[[290,263,96,21],[290,263,23,166]],[[588,263,94,22]],[[258,557,23,126]],[[290,815,23,68],[290,862,117,21]],[[974,319,25,41]],[[973,518,25,119]],[[973,768,25,142]]],
+windows:[[[290,263,96,21],[290,263,23,166]],[[588,263,94,22]],[[259,561,23,141]],[[290,815,23,68],[290,862,117,21]],[[974,319,25,41]],[[973,518,25,119]],[[973,768,25,142]]],
 gates:[[745,955,185,20]],
 doors:[{clear:[],leaves:[[583,866,49,0,-90],[681,866,49,180,270]]},{clear:[],leaves:[[701,150,48,90,0]]},{clear:[],leaves:[[827,228,41,90,0]]},{clear:[],leaves:[[878,349,41,90,180]]},{clear:[],leaves:[[589,465,44,0,-90]]},{clear:[],leaves:[[576,466,44,90,180]]},{clear:[],leaves:[[708,518,40,0,-90]]},{clear:[],leaves:[[766,519,44,0,-90]]},{clear:[],leaves:[[749,427,35,90,0]]},{clear:[],leaves:[[576,663,42,90,180]]},{clear:[],leaves:[[507,750,39,90,0]]},{clear:[],leaves:[[697,815,50,90,0]]}],
 stairs:[[645,517,45,206,13]],outside:[{kind:'deck',rects:[[292,62,388,200]]},{kind:'pave',rects:[[292,876,388,100]]}],
