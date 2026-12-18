@@ -79,4 +79,6 @@
 :is(#sc-main,#sc-repository) .el-gx-dev .a-1::before,:is(#sc-main,#sc-repository) .el-gx-dev .a-1::after{display:none}
 #sc-main .el-gx-dev:has(.a-1){border-color:#fcd34d}
 @keyframes gx-pulse-a{from{box-shadow:0 0 0 0 #f59e0b99}to{box-shadow:0 0 0 7px #f59e0b00}}
+:is(#sc-main,#sc-repository) .el-gx-floor.el-gx-nopipe::before{display:none}
+:is(#sc-main,#sc-repository) .el-gx-floor.el-gx-nopipe{border-radius:6px}
 /* laikinai v3.4 pabaiga */

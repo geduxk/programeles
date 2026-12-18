@@ -32,6 +32,7 @@ Serveryje failas keliauja į `files/elements/gx/elements.css` (jonis). Pirma eil
   - Įspėjimo trikampis ant ikonos: `<i class=a-M[sąlyga]></i>`.
 - `el-gx-note el-gx-warn` – įspėjimas su linijiniu trikampiu vietoj taško.
 - `el-gx-fan` sukasi ir pagal šabloną: `<i class=qM[…]></i>` (pvz. kai aktyvus bet kuris iš kelių išėjimų).
+- `el-gx-floor el-gx-nopipe` – grindų šildymas be gyvatėlių: kai nešildo – nesimato, kai šildo – šiltas atspalvis ir kylantys burbuliukai.
 - `el-gx-ph` – telefono dydžiai (356 pločio) orams `el-gx-weather`, kontūrams `el-gx-loop`, antraštei `el-gx-h`.
 - Naudojama: gx.term.lt (telefono schema, ventiliatorius, saulės įspėjimas), kol kas per schemos CSS „laikinai v3.4“.
 
