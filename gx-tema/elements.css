@@ -552,7 +552,8 @@ el-gx-seg
 #sc-main .el-gx-dev:has(.a-1){border-color:#fcd34d}
 @keyframes gx-pulse-a{from{box-shadow:0 0 0 0 #f59e0b99}to{box-shadow:0 0 0 7px #f59e0b00}}
 :is(#sc-main,#sc-repository) .el-gx-floor.el-gx-nopipe::before{display:none}
-:is(#sc-main,#sc-repository) .el-gx-floor.el-gx-nopipe{border-radius:6px}
+:is(#sc-main,#sc-repository) .el-gx-floor.el-gx-nopipe:is(.on,.run,:has(.q1)){background:none;animation:none}
+:is(#sc-main,#sc-repository) .el-gx-floor.el-gx-nopipe:is(.on,.run,:has(.q1))::before{display:block;background:rgba(251,146,60,.12);animation:gx-halo-bg 6s ease-in-out infinite}
 
 /* biblioteka konstruktoriuje: tik perziura */
 #sc-repository :is(.el-gx-temp,.el-gx-temp-mini,.el-gx-temp-bar,.el-gx-delta,.el-gx-h,.el-gx-title,.el-gx-card,.el-gx-chip,.el-gx-weather,.el-gx-boiler,.el-gx-btn,.el-gx-loop,.el-gx-loop-chip,.el-gx-loop-pill)>div{font-size:0!important}
